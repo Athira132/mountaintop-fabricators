@@ -5,7 +5,7 @@ import { CATEGORIES } from "@/config/categories";
 import { createPageMetadata } from "@/config/seo";
 import { PageHero } from "@/components/PageHero";
 import { ContactCTA } from "@/components/ContactCTA";
-import { RevealBlock, BlueprintRule } from "@/components/ScrollAnimations";
+import { RevealBlock } from "@/components/ScrollAnimations";
 
 export const metadata = createPageMetadata({
   title: "Fabrication Categories | Precast Moulds, Tables & Sheds",
@@ -28,11 +28,9 @@ export default function CategoriesPage() {
         eyebrow="Fabrication Divisions"
         title="Industrial Solutions. Engineered to Perform."
         subtitle="Five specialised fabrication verticals built for precast concrete yards, infrastructure projects, and industrial facilities."
-        imageSrc="/images/gallery/hero-precast-peb.webp"
-        imageAlt="MountainTop Fabricators fabrication categories overview"
-        secondaryImageSrc="/images/gallery/precast-casting-table-primary.webp"
-        secondaryImageAlt="Precast casting table fabrication"
-        variant="layered"
+        imageSrc="/images/heroes/hero-categories.webp"
+        imageAlt="Spacious industrial fabrication yard with steel structures, moulds, and cabins"
+        animationStyle="parallax"
       />
 
       <section className="bg-white py-20 text-ink sm:py-28">
@@ -68,14 +66,12 @@ export default function CategoriesPage() {
                     isReversed ? "lg:order-1" : "lg:order-2"
                   }`}
                 >
-                  <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand">
-                    <span className="h-px w-6 bg-brand" />
-                    <span>Fabrication Division</span>
-                  </div>
+                  <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand">
+                    Fabrication Division
+                  </span>
                   <h2 className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-5xl leading-[1.02]">
                     {cat.title}
                   </h2>
-                  <BlueprintRule />
                   <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
                     {cat.intro}
                   </p>

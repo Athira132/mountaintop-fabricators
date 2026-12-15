@@ -8,14 +8,13 @@ const PREVIEW_PHOTOS = GALLERY_PHOTOS.slice(0, 6);
 
 export function GalleryPreview() {
   return (
-    <section className="bg-surface py-20 text-ink sm:py-28 bg-engineering-grid">
+    <section className="bg-surface py-20 text-ink sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealBlock className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div className="space-y-3">
-            <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand">
-              <span className="h-px w-8 bg-brand" />
-              <span>Selected Works</span>
-            </div>
+            <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand">
+              Selected Works
+            </span>
             <h2 className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-5xl">
               Workshop & Site Gallery
             </h2>

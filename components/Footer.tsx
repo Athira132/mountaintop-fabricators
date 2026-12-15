@@ -8,18 +8,18 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line bg-brand-light text-ink bg-engineering-grid">
+    <footer className="border-t border-line bg-brand-light text-ink">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
-          {/* Brand Column */}
+          {/* Brand Column with Enlarged Logo */}
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-block">
               <Image
                 src={COMPANY_INFO.logo.src}
                 alt={COMPANY_INFO.logo.alt}
-                width={170}
-                height={113}
-                className="h-14 w-auto object-contain"
+                width={COMPANY_INFO.logo.width}
+                height={COMPANY_INFO.logo.height}
+                className="h-auto w-[220px] sm:w-[250px] object-contain"
               />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-ink-muted">

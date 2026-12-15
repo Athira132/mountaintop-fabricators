@@ -6,7 +6,7 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { CategoriesGridSection } from "@/components/home/CategoriesGridSection";
 import { GalleryPreview } from "@/components/home/GalleryPreview";
 import { ContactCTA } from "@/components/ContactCTA";
-import { RevealBlock, BlueprintRule } from "@/components/ScrollAnimations";
+import { RevealBlock } from "@/components/ScrollAnimations";
 
 export const metadata = createPageMetadata({
   title:
@@ -26,7 +26,7 @@ export const metadata = createPageMetadata({
 export default function HomePage() {
   return (
     <>
-      {/* Section 1: Bright Blue & White Hero with Logo Blueprint Reveal */}
+      {/* Section 1: Innovative Crane + Lowering Cabin Hero */}
       <HomeHero />
 
       {/* Section 2: Company Introduction */}
@@ -40,20 +40,18 @@ export default function HomePage() {
                   alt="Precast casting table fabricated by MountainTop Fabricators in Hosur"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center"
+                  className="object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
                 />
               </div>
             </RevealBlock>
 
             <RevealBlock delay={0.08} className="lg:col-span-6 space-y-6">
-              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand">
-                <span className="h-px w-8 bg-brand" />
-                <span>Hosur · Tamil Nadu</span>
-              </div>
+              <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand">
+                Hosur · Tamil Nadu
+              </span>
               <h2 className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-5xl leading-[1.02]">
                 Built with Precision. Driven by Engineering.
               </h2>
-              <BlueprintRule />
               <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
                 Based in New SIDCO Industrial Estate, Hosur, MountainTop
                 Fabricators delivers customised precast moulds, precast casting
@@ -78,19 +76,17 @@ export default function HomePage() {
       {/* Section 3: Responsive Image-Based Categories Grid */}
       <CategoriesGridSection />
 
-      {/* Section 4: Engineering-Inspired Visual Section (Blue & White, No 3D) */}
+      {/* Section 4: Engineering Discipline */}
       <section className="bg-white py-20 text-ink sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <RevealBlock className="lg:col-span-5 space-y-6">
-              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand">
-                <span className="inline-block h-1.5 w-1.5 bg-brand" />
-                <span>Engineering Discipline</span>
-              </div>
+              <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand">
+                Engineering Discipline
+              </span>
               <h2 className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-5xl leading-[1.02]">
                 From Concept to Fabrication.
               </h2>
-              <BlueprintRule />
               <p className="text-base leading-relaxed text-ink-muted">
                 Every precast mould, casting table, and structural steel frame
                 begins with disciplined fabrication detailing—translating
@@ -117,7 +113,7 @@ export default function HomePage() {
                   alt="Bridge girder mould steel fabrication"
                   fill
                   sizes="(max-width: 640px) 100vw, 35vw"
-                  className="object-cover object-center"
+                  className="object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
                 />
               </div>
               <div className="relative aspect-[4/3] overflow-hidden border border-line bg-surface shadow-sm">
@@ -126,7 +122,7 @@ export default function HomePage() {
                   alt="Mild steel spider beam fabrication"
                   fill
                   sizes="(max-width: 640px) 100vw, 35vw"
-                  className="object-cover object-center"
+                  className="object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
                 />
               </div>
             </RevealBlock>

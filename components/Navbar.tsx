@@ -63,169 +63,169 @@ export function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           scrolled
-            ? "bg-white/95 backdrop-blur-md border-b border-line shadow-sm py-2.5"
-            : "bg-white/90 backdrop-blur-sm border-b border-line/60 py-3.5"
+            ? "bg-white/96 backdrop-blur-md border-b border-line shadow-sm py-2.5"
+            : "bg-white/95 backdrop-blur-sm border-b border-line/70 py-3"
         }`}
       >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Official Transparent Logo */}
-        <Link
-          href="/"
-          className="group flex items-center gap-3"
-          aria-label="MountainTop Fabricators Home"
-        >
-          <Image
-            src={COMPANY_INFO.logo.src}
-            alt={COMPANY_INFO.logo.alt}
-            width={150}
-            height={100}
-            priority
-            className="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:h-12"
-          />
-        </Link>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          {/* Enlarged Official Logo (180-200px mobile, 240-260px desktop) */}
+          <Link
+            href="/"
+            className="group flex shrink-0 items-center"
+            aria-label="MountainTop Fabricators Home"
+          >
+            <Image
+              src={COMPANY_INFO.logo.src}
+              alt={COMPANY_INFO.logo.alt}
+              width={COMPANY_INFO.logo.width}
+              height={COMPANY_INFO.logo.height}
+              priority
+              className="h-auto w-[180px] sm:w-[205px] lg:w-[248px] object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+            />
+          </Link>
 
-        {/* Desktop Navigation */}
-        <nav
-          aria-label="Primary Navigation"
-          className="hidden items-center gap-7 lg:flex"
-        >
-          {NAV_LINKS.map((item) => {
-            const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+          {/* Desktop Navigation */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden items-center gap-6 lg:flex"
+          >
+            {NAV_LINKS.map((item) => {
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
 
-            if ("hasDropdown" in item && item.hasDropdown) {
-              return (
-                <div
-                  key={item.href}
-                  ref={dropdownRef}
-                  className="relative"
-                  onMouseEnter={() => setDropdownOpen(true)}
-                  onMouseLeave={() => setDropdownOpen(false)}
-                >
-                  <div className="flex items-center gap-1">
-                    <Link
-                      href={item.href}
-                      className={`text-sm font-medium tracking-wide transition-colors ${
-                        isActive
-                          ? "text-brand font-semibold"
-                          : "text-ink hover:text-brand"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => setDropdownOpen((prev) => !prev)}
-                      aria-expanded={dropdownOpen}
-                      aria-label="Toggle Categories menu"
-                      className="p-1 text-ink-muted hover:text-brand transition-colors"
-                    >
-                      <ChevronDown
-                        className={`h-4 w-4 transition-transform duration-200 ${
-                          dropdownOpen ? "rotate-180 text-brand" : ""
+              if ("hasDropdown" in item && item.hasDropdown) {
+                return (
+                  <div
+                    key={item.href}
+                    ref={dropdownRef}
+                    className="relative"
+                    onMouseEnter={() => setDropdownOpen(true)}
+                    onMouseLeave={() => setDropdownOpen(false)}
+                  >
+                    <div className="flex items-center gap-1">
+                      <Link
+                        href={item.href}
+                        className={`text-sm font-medium tracking-wide transition-colors ${
+                          isActive
+                            ? "text-brand font-semibold"
+                            : "text-ink hover:text-brand"
                         }`}
-                      />
-                    </button>
-                  </div>
+                      >
+                        {item.label}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setDropdownOpen((prev) => !prev)}
+                        aria-expanded={dropdownOpen}
+                        aria-label="Toggle Categories menu"
+                        className="p-1 text-ink-muted hover:text-brand transition-colors"
+                      >
+                        <ChevronDown
+                          className={`h-4 w-4 transition-transform duration-200 ${
+                            dropdownOpen ? "rotate-180 text-brand" : ""
+                          }`}
+                        />
+                      </button>
+                    </div>
 
-                  {dropdownOpen && (
-                    <div className="absolute left-0 top-full pt-3 w-72">
-                      <div className="border border-line bg-white p-2 shadow-xl">
-                        <div className="px-3 py-2 border-b border-line flex items-center justify-between">
-                          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                            Fabrication Divisions
-                          </span>
-                          <Link
-                            href="/categories"
-                            className="font-mono text-[11px] uppercase tracking-wider text-brand hover:underline"
-                          >
-                            View All
-                          </Link>
-                        </div>
-                        <div className="mt-1 flex flex-col">
-                          {CATEGORIES.map((cat) => {
-                            const catActive = pathname === cat.href;
-                            return (
-                              <Link
-                                key={cat.slug}
-                                href={cat.href}
-                                className={`group flex items-center justify-between px-3 py-2.5 text-sm transition-colors ${
-                                  catActive
-                                    ? "bg-brand-light text-brand font-semibold"
-                                    : "text-ink hover:bg-surface hover:text-brand"
-                                }`}
-                              >
-                                <span className="font-medium">{cat.title}</span>
-                                <ArrowUpRight className="h-3.5 w-3.5 text-brand opacity-0 transition-all group-hover:opacity-100" />
-                              </Link>
-                            );
-                          })}
+                    {dropdownOpen && (
+                      <div className="absolute left-0 top-full pt-3 w-72">
+                        <div className="border border-line bg-white p-2 shadow-xl">
+                          <div className="px-3 py-2 border-b border-line flex items-center justify-between">
+                            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
+                              Fabrication Divisions
+                            </span>
+                            <Link
+                              href="/categories"
+                              className="font-mono text-[11px] uppercase tracking-wider text-brand hover:underline"
+                            >
+                              View All
+                            </Link>
+                          </div>
+                          <div className="mt-1 flex flex-col">
+                            {CATEGORIES.map((cat) => {
+                              const catActive = pathname === cat.href;
+                              return (
+                                <Link
+                                  key={cat.slug}
+                                  href={cat.href}
+                                  className={`group flex items-center justify-between px-3 py-2.5 text-sm transition-colors ${
+                                    catActive
+                                      ? "bg-brand-light text-brand font-semibold"
+                                      : "text-ink hover:bg-surface hover:text-brand"
+                                  }`}
+                                >
+                                  <span className="font-medium">{cat.title}</span>
+                                  <ArrowUpRight className="h-3.5 w-3.5 text-brand opacity-0 transition-all group-hover:opacity-100" />
+                                </Link>
+                              );
+                            })}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  )}
-                </div>
+                    )}
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`text-sm font-medium tracking-wide transition-colors ${
+                    isActive
+                      ? "text-brand font-semibold"
+                      : "text-ink hover:text-brand"
+                  }`}
+                >
+                  {item.label}
+                </Link>
               );
+            })}
+          </nav>
+
+          {/* Desktop CTA */}
+          <div className="hidden items-center gap-4 lg:flex">
+            <a
+              href={COMPANY_INFO.phones[0].href}
+              className="hidden xl:flex items-center gap-1.5 font-mono text-xs text-ink-muted hover:text-brand transition-colors"
+            >
+              <Phone className="h-3.5 w-3.5 text-brand" />
+              <span>{COMPANY_INFO.phones[0].display}</span>
+            </a>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 bg-brand px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-brand-deep"
+            >
+              <span>Get a Quote</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label={
+              mobileOpen ? "Close navigation menu" : "Open navigation menu"
             }
-
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`text-sm font-medium tracking-wide transition-colors ${
-                  isActive
-                    ? "text-brand font-semibold"
-                    : "text-ink hover:text-brand"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Desktop CTA */}
-        <div className="hidden items-center gap-4 lg:flex">
-          <a
-            href={COMPANY_INFO.phones[0].href}
-            className="flex items-center gap-1.5 font-mono text-xs text-ink-muted hover:text-brand transition-colors"
+            className="inline-flex items-center justify-center border border-line bg-surface p-2.5 text-ink lg:hidden"
           >
-            <Phone className="h-3.5 w-3.5 text-brand" />
-            <span>{COMPANY_INFO.phones[0].display}</span>
-          </a>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 bg-brand px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-brand-deep"
-          >
-            <span>Get a Quote</span>
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
+            {mobileOpen ? (
+              <X className="h-5 w-5 text-brand" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
+          </button>
         </div>
+      </header>
 
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-label={
-            mobileOpen ? "Close navigation menu" : "Open navigation menu"
-          }
-          className="inline-flex items-center justify-center border border-line bg-surface p-2.5 text-ink lg:hidden"
-        >
-          {mobileOpen ? (
-            <X className="h-5 w-5 text-brand" />
-          ) : (
-            <Menu className="h-5 w-5" />
-          )}
-        </button>
-      </div>
-    </header>
-
-      {/* Mobile Navigation Drawer (outside header so backdrop-filter does not clip fixed height) */}
+      {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="fixed inset-x-0 top-[68px] bottom-0 z-50 overflow-y-auto bg-white border-t border-line lg:hidden">
+        <div className="fixed inset-x-0 top-[96px] sm:top-[108px] bottom-0 z-50 overflow-y-auto bg-white border-t border-line lg:hidden">
           <nav
             aria-label="Mobile Navigation"
             className="flex flex-col px-6 py-8 gap-2"

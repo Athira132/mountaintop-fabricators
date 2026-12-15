@@ -5,7 +5,7 @@ import { createPageMetadata } from "@/config/seo";
 import { COMPANY_INFO } from "@/config/site";
 import { PageHero } from "@/components/PageHero";
 import { ContactCTA } from "@/components/ContactCTA";
-import { RevealBlock, BlueprintRule } from "@/components/ScrollAnimations";
+import { RevealBlock } from "@/components/ScrollAnimations";
 
 export const metadata = createPageMetadata({
   title: "About Us | Industrial Fabrication in Hosur",
@@ -47,9 +47,9 @@ export default function AboutPage() {
         eyebrow="About MountainTop Fabricators"
         title="Precision in Every Fabrication."
         subtitle={`Industrial fabrication and customised precast mould manufacturing based in ${COMPANY_INFO.location}.`}
-        imageSrc="/images/gallery/industrial-shed-primary.webp"
-        imageAlt="Industrial shed steel fabrication by MountainTop Fabricators in Hosur"
-        variant="split-angled"
+        imageSrc="/images/heroes/hero-about.webp"
+        imageAlt="Modern industrial steel fabrication workshop"
+        animationStyle="zoom"
       />
 
       {/* Company Overview — Light-Blue Section */}
@@ -57,14 +57,12 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <RevealBlock className="lg:col-span-6 space-y-6">
-              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand">
-                <span className="h-px w-8 bg-brand" />
-                <span>Company Overview</span>
-              </div>
+              <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand">
+                Company Overview
+              </span>
               <h2 className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-5xl leading-[1.02]">
                 Custom Steel & Precast Formwork Engineering.
               </h2>
-              <BlueprintRule />
               <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
                 MountainTop Fabricators operates from Plot No. 2, New SIDCO
                 Industrial Estate in Hosur, Tamil Nadu. We serve precast
@@ -107,10 +105,9 @@ export default function AboutPage() {
       <section className="bg-white py-20 text-ink sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <RevealBlock className="mb-14 max-w-2xl space-y-4">
-            <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand">
-              <span className="inline-block h-1.5 w-1.5 bg-brand" />
-              <span>How We Build</span>
-            </div>
+            <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand">
+              How We Build
+            </span>
             <h2 className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-5xl">
               Built for Industrial Demands.
             </h2>
@@ -161,10 +158,9 @@ export default function AboutPage() {
               delay={0.1}
               className="order-1 lg:order-2 lg:col-span-6 space-y-6"
             >
-              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand">
-                <span className="h-px w-8 bg-brand" />
-                <span>Quality & Precision</span>
-              </div>
+              <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand">
+                Quality & Precision
+              </span>
               <h2 className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-5xl leading-[1.02]">
                 From Precast Yards to Structural Steelwork.
               </h2>

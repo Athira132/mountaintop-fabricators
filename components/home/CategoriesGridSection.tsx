@@ -12,10 +12,9 @@ export function CategoriesGridSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="space-y-3">
-            <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand">
-              <span className="h-px w-8 bg-brand" />
-              <span>Core Capabilities</span>
-            </div>
+            <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand">
+              Core Capabilities
+            </span>
             <h2 className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-5xl">
               Fabrication Categories
             </h2>

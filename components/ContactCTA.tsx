@@ -8,10 +8,9 @@ export function ContactCTA() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7 space-y-5">
-            <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand-light">
-              <span className="h-px w-8 bg-brand-light" />
-              <span>Start a Project</span>
-            </div>
+            <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand-light">
+              Start a Project
+            </span>
             <h2 className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.02]">
               Let&apos;s Build Something Strong.
             </h2>

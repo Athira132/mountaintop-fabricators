@@ -24,12 +24,12 @@ export default function GalleryPage() {
         eyebrow="Project & Workshop Archive"
         title="Fabrication Gallery."
         subtitle="A direct look at our precast moulds, casting tables, bridge girder formwork, industrial sheds, and mild steel fabrication works."
-        imageSrc="/images/gallery/precast-retaining-wall-mould.webp"
-        imageAlt="MountainTop Fabricators fabrication gallery"
-        variant="framed-grid"
+        imageSrc="/images/heroes/hero-gallery.webp"
+        imageAlt="Organised outdoor industrial fabrication yard showcasing steel structures, moulds, and cabins"
+        animationStyle="soft-reveal"
       />
 
-      <section className="bg-surface py-16 sm:py-24 bg-engineering-grid">
+      <section className="bg-surface py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <GalleryClient photos={GALLERY_PHOTOS} />
         </div>

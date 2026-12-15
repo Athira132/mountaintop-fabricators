@@ -5,16 +5,39 @@ import { ArrowUpRight, CheckCircle2, MessageSquare } from "lucide-react";
 import { CATEGORIES, getCategoryBySlug } from "@/config/categories";
 import { buildWhatsAppUrl } from "@/config/site";
 import { createPageMetadata } from "@/config/seo";
-import { PageHero, type HeroVariant } from "@/components/PageHero";
+import { PageHero, type HeroAnimationStyle } from "@/components/PageHero";
 import { ContactCTA } from "@/components/ContactCTA";
-import { RevealBlock, BlueprintRule } from "@/components/ScrollAnimations";
+import { RevealBlock } from "@/components/ScrollAnimations";
 
-const CATEGORY_HERO_VARIANTS: Record<string, HeroVariant> = {
-  "precast-moulds": "chamfer-banner",
-  "precast-casting-tables": "layered",
-  "bridge-girder-moulds": "split-angled",
-  "industrial-sheds": "framed-grid",
-  "ms-fabrication-works": "chamfer-banner",
+const CATEGORY_HERO_CONFIG: Record<
+  string,
+  { src: string; alt: string; animation: HeroAnimationStyle }
+> = {
+  "precast-moulds": {
+    src: "/images/heroes/hero-precast-moulds.webp",
+    alt: "Customised steel precast moulds in an industrial manufacturing bay",
+    animation: "mask-reveal",
+  },
+  "precast-casting-tables": {
+    src: "/images/heroes/hero-precast-casting-tables.webp",
+    alt: "Heavy-duty steel precast casting tables inside a manufacturing facility",
+    animation: "push-in",
+  },
+  "bridge-girder-moulds": {
+    src: "/images/heroes/hero-bridge-girder-moulds.webp",
+    alt: "Long steel bridge girder moulds inside a high-bay fabrication facility",
+    animation: "pan-along",
+  },
+  "industrial-sheds": {
+    src: "/images/heroes/hero-industrial-sheds.webp",
+    alt: "Modern blue-and-white prefabricated industrial steel shed",
+    animation: "perspective",
+  },
+  "ms-fabrication-works": {
+    src: "/images/heroes/hero-ms-fabrication.webp",
+    alt: "Mild steel structural fabrication and precision welding",
+    animation: "spark-glow",
+  },
 };
 
 export function generateStaticParams() {
@@ -58,8 +81,7 @@ export default async function CategoryDetailPage({
   }
 
   const relatedCategories = CATEGORIES.filter((c) => c.slug !== category.slug);
-  const heroVariant = CATEGORY_HERO_VARIANTS[category.slug] || "chamfer-banner";
-  const secondaryImage = category.images[1];
+  const heroCfg = CATEGORY_HERO_CONFIG[category.slug];
 
   return (
     <>
@@ -67,11 +89,9 @@ export default async function CategoryDetailPage({
         eyebrow={category.title}
         title={category.heroTitle}
         subtitle={category.heroSubtitle}
-        imageSrc={category.heroImage.src}
-        imageAlt={category.heroImage.alt}
-        secondaryImageSrc={secondaryImage?.src}
-        secondaryImageAlt={secondaryImage?.alt}
-        variant={heroVariant}
+        imageSrc={heroCfg?.src || category.heroImage.src}
+        imageAlt={heroCfg?.alt || category.heroImage.alt}
+        animationStyle={heroCfg?.animation || "zoom"}
         backHref="/categories"
         backLabel="All Categories"
       />
@@ -81,14 +101,12 @@ export default async function CategoryDetailPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <RevealBlock className="lg:col-span-6 space-y-6">
-              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand">
-                <span className="h-px w-8 bg-brand" />
-                <span>Overview</span>
-              </div>
+              <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand">
+                Overview
+              </span>
               <h2 className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-5xl leading-[1.02]">
                 {category.title}
               </h2>
-              <BlueprintRule />
               <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
                 {category.intro}
               </p>
@@ -155,10 +173,9 @@ export default async function CategoryDetailPage({
       <section className="border-t border-line bg-brand-light/45 py-20 text-ink sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <RevealBlock className="mb-12 space-y-3">
-            <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand">
-              <span className="inline-block h-1.5 w-1.5 bg-brand" />
-              <span>Fabrication Showcase</span>
-            </div>
+            <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand">
+              Fabrication Showcase
+            </span>
             <h2 className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-4xl">
               {category.title} Applications
             </h2>

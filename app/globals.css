@@ -42,29 +42,6 @@
   }
 }
 
-/* Subtle engineering blueprint grid on white / light-blue */
-.bg-engineering-grid {
-  background-image:
-    linear-gradient(to right, rgba(0, 87, 184, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 87, 184, 0.055) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Angled architectural image clip utilities */
-.clip-diagonal-right {
-  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
-}
-
-.clip-chamfer {
-  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
-}
-
-@media (max-width: 1023px) {
-  .clip-diagonal-right {
-    clip-path: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

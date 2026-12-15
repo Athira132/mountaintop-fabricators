@@ -34,12 +34,12 @@ export default async function ContactPage({
         eyebrow="Get in Touch"
         title="Contact Our Workshop."
         subtitle="Reach out to MountainTop Fabricators in Hosur for precast moulds, casting tables, industrial sheds, and mild steel fabrication enquiries."
-        imageSrc="/images/gallery/ms-spider-beam.webp"
-        imageAlt="MountainTop Fabricators workshop contact"
-        variant="chamfer-banner"
+        imageSrc="/images/heroes/hero-contact.webp"
+        imageAlt="Modern blue-and-white industrial manufacturing facility entrance"
+        animationStyle="soft-reveal"
       />
 
-      <section className="bg-surface py-16 sm:py-24 bg-engineering-grid">
+      <section className="bg-surface py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             {/* Contact Details */}
