@@ -6,68 +6,149 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ArrowUpRight } from "lucide-react";
 
+function CraneVisualStage({ className = "" }: { className?: string }) {
+  return (
+    <div className={`relative aspect-[16/9] select-none ${className}`}>
+      {/* Static Mobile Hydraulic Crane & Yard */}
+      <Image
+        src="/images/heroes/hero-home-crane.webp"
+        alt="Mobile hydraulic crane in an industrial fabrication yard"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+      />
+
+      {/* Steel Lifting Cables locked to crane hook (86.4%, 58.5%) and cabin roof lugs */}
+      <svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+      >
+        <line
+          className="crane-cable-left"
+          x1="86.4"
+          y1="58.5"
+          x2="82.6"
+          y2="69.8"
+          stroke="#1E293B"
+          strokeWidth="0.22"
+        />
+        <line
+          className="crane-cable-right"
+          x1="86.4"
+          y1="58.5"
+          x2="90.3"
+          y2="69.8"
+          stroke="#1E293B"
+          strokeWidth="0.22"
+        />
+      </svg>
+
+      {/* Ground Contact Shadow under landing pad */}
+      <div
+        aria-hidden="true"
+        className="crane-shadow pointer-events-none absolute z-10 rounded-full bg-brand-deep/40 blur-[6px]"
+        style={{
+          left: "78.8%",
+          top: "91.5%",
+          width: "15.2%",
+          height: "2.4%",
+        }}
+      />
+
+      {/* Independently Animated Portable Steel Security Cabin */}
+      <div
+        className="crane-cabin pointer-events-none absolute z-20"
+        style={{
+          left: "79.0%",
+          top: "67.8%",
+          width: "14.8%",
+        }}
+      >
+        <Image
+          src="/images/heroes/hero-home-cabin.webp"
+          alt="Prefabricated portable steel security cabin being lowered by crane"
+          width={760}
+          height={729}
+          priority
+          className="h-auto w-full object-contain drop-shadow-xl"
+        />
+      </div>
+    </div>
+  );
+}
+
 export function HomeHero() {
   const heroRef = useRef<HTMLElement>(null);
-  const cabinGroupRef = useRef<HTMLDivElement>(null);
-  const shadowRef = useRef<HTMLDivElement>(null);
-  const cableLeftRef = useRef<SVGLineElement>(null);
-  const cableRightRef = useRef<SVGLineElement>(null);
   const textGroupRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const hero = heroRef.current;
-    const cabin = cabinGroupRef.current;
-    const shadow = shadowRef.current;
-    const cLeft = cableLeftRef.current;
-    const cRight = cableRightRef.current;
     const textGroup = textGroupRef.current;
-    if (!hero || !cabin || !shadow || !cLeft || !cRight || !textGroup) return;
+    if (!hero || !textGroup) return;
 
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (prefersReduced) {
-      gsap.set(cabin, { y: 0 });
-      gsap.set(shadow, { opacity: 0.45, scale: 1 });
-      return;
-    }
-
     const ctx = gsap.context(() => {
-      // Staggered typography reveal
+      const cabins = gsap.utils.toArray<HTMLElement>(".crane-cabin");
+      const shadows = gsap.utils.toArray<HTMLElement>(".crane-shadow");
+      const cablesLeft = gsap.utils.toArray<SVGLineElement>(".crane-cable-left");
+      const cablesRight = gsap.utils.toArray<SVGLineElement>(".crane-cable-right");
+
+      if (prefersReduced) {
+        gsap.set(cabins, { yPercent: 0 });
+        gsap.set(shadows, { opacity: 0.48, scale: 1 });
+        cablesLeft.forEach((el) => el.setAttribute("y2", "69.8"));
+        cablesRight.forEach((el) => el.setAttribute("y2", "69.8"));
+        return;
+      }
+
+      // Staggered hero typography reveal
       gsap.from(textGroup.children, {
-        y: 20,
+        y: 18,
         opacity: 0,
         duration: 0.85,
         stagger: 0.14,
         ease: "power3.out",
       });
 
-      // Cabin lowering animation (4.8s smooth, controlled, runs once)
-      const state = { dropProgress: 0 };
-      const startY = -115;
+      // Cabin lowering animation: starts suspended just below hook, lowers smoothly onto pad over 4.6s
+      const startYPercent = -38;
+      const startLugY = 60.2;
+      const endLugY = 69.8;
+      const state = { progress: 0 };
 
-      gsap.set(cabin, { y: startY });
-      gsap.set(shadow, { opacity: 0.12, scale: 0.8 });
+      gsap.set(cabins, { yPercent: startYPercent });
+      gsap.set(shadows, { opacity: 0.12, scale: 0.72 });
+      cablesLeft.forEach((el) => el.setAttribute("y2", String(startLugY)));
+      cablesRight.forEach((el) => el.setAttribute("y2", String(startLugY)));
 
       gsap.to(state, {
-        dropProgress: 1,
-        duration: 4.8,
+        progress: 1,
+        duration: 4.6,
         delay: 0.25,
         ease: "power2.out",
         onUpdate: () => {
-          const p = state.dropProgress;
-          const currentY = startY * (1 - p);
-          gsap.set(cabin, { y: currentY });
-          gsap.set(shadow, {
-            opacity: 0.12 + 0.34 * p,
-            scale: 0.8 + 0.2 * p,
+          const p = state.progress;
+          const currentYPercent = startYPercent * (1 - p);
+          const currentLugY = startLugY + (endLugY - startLugY) * p;
+
+          gsap.set(cabins, { yPercent: currentYPercent });
+          gsap.set(shadows, {
+            opacity: 0.12 + 0.36 * p,
+            scale: 0.72 + 0.28 * p,
           });
 
-          // Update SVG cable endpoints dynamically with the lowering cabin
-          const lugY = 66 + (currentY / 5.5);
-          cLeft.setAttribute("y2", String(lugY));
-          cRight.setAttribute("y2", String(lugY));
+          cablesLeft.forEach((el) =>
+            el.setAttribute("y2", currentLugY.toFixed(2))
+          );
+          cablesRight.forEach((el) =>
+            el.setAttribute("y2", currentLugY.toFixed(2))
+          );
         },
       });
     }, heroRef);
@@ -78,111 +159,56 @@ export function HomeHero() {
   return (
     <section
       ref={heroRef}
-      className="relative flex min-h-[88vh] items-center overflow-hidden bg-surface pt-28 pb-16 sm:pt-32 sm:pb-20"
+      className="relative overflow-hidden bg-surface pt-24 sm:pt-28 lg:flex lg:min-h-[88vh] lg:items-center lg:pt-32 lg:pb-20"
     >
-      {/* Full-Width Edge-to-Edge Crane Yard Photograph */}
-      <div className="absolute inset-0 z-0">
-        <div className="relative h-full w-full">
-          <Image
-            src="/images/heroes/hero-home-crane.webp"
-            alt="Mobile hydraulic crane in an industrial fabrication yard"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[75%_center] sm:object-right"
-          />
-
-          {/* Independent Lowering Portable Steel Cabin + Lifting Cables (aligned to crane hook on desktop/tablet) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 hidden md:block"
-          >
-            {/* Steel Lifting Cables connecting crane hook to cabin roof lugs */}
-            <svg
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-              className="absolute inset-0 h-full w-full"
-            >
-              <line
-                ref={cableLeftRef}
-                x1="86.2"
-                y1="57.5"
-                x2="82.5"
-                y2="66"
-                stroke="#253247"
-                strokeWidth="0.18"
-              />
-              <line
-                ref={cableRightRef}
-                x1="86.2"
-                y1="57.5"
-                x2="90.2"
-                y2="66"
-                stroke="#253247"
-                strokeWidth="0.18"
-              />
-            </svg>
-
-            {/* Ground Contact Shadow */}
-            <div
-              ref={shadowRef}
-              className="absolute bottom-[10%] right-[4%] h-4 w-[18%] rounded-full bg-brand-deep/35 blur-md"
-            />
-
-            {/* Portable Steel Security Cabin */}
-            <div
-              ref={cabinGroupRef}
-              className="absolute bottom-[11%] right-[4.5%] w-[17%] max-w-[260px]"
-            >
-              <Image
-                src="/images/heroes/hero-home-cabin.webp"
-                alt="Prefabricated portable steel security cabin"
-                width={760}
-                height={729}
-                priority
-                className="h-auto w-full object-contain drop-shadow-xl"
-              />
-            </div>
-          </div>
+      {/* Desktop & Laptop (lg+) Full-Bleed Synchronized 16:9 Crane Stage */}
+      <div className="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden lg:block">
+        <div className="absolute right-0 bottom-0 min-h-full min-w-full aspect-[16/9]">
+          <CraneVisualStage className="h-full w-full" />
         </div>
-
-        {/* Clean Readability Scrim on Left for Typography */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-transparent md:via-white/65" />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-transparent to-white/25 md:hidden" />
+        {/* Clean Left Readability Scrim */}
+        <div className="absolute inset-0 z-30 bg-gradient-to-r from-white/95 via-white/75 to-transparent lg:via-white/60" />
       </div>
 
-      {/* Left-Aligned Editorial Typography & CTAs */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div ref={textGroupRef} className="max-w-2xl space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full bg-brand-light px-4 py-1.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-brand-deep">
+      {/* Hero Typography & CTAs */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-5 sm:px-6 sm:pb-6 lg:pb-0 lg:px-8">
+        <div ref={textGroupRef} className="max-w-xl space-y-3.5 sm:space-y-5 lg:max-w-2xl lg:space-y-6">
+          <div className="inline-flex items-center gap-2 rounded-full bg-brand-light px-3.5 py-1 font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.16em] text-brand-deep">
             <span>Hosur · Tamil Nadu</span>
           </div>
 
-          <h1 className="font-display text-4xl font-bold tracking-tight text-brand-deep sm:text-5xl md:text-6xl lg:text-[4.25rem] leading-[1.03]">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-5xl lg:text-[4.25rem] leading-[1.03]">
             Engineering Strength.
             <br />
             <span className="text-brand">Fabricating Possibilities.</span>
           </h1>
 
-          <p className="max-w-lg text-base leading-relaxed text-ink sm:text-lg">
+          <p className="max-w-lg text-sm leading-relaxed text-ink sm:text-lg">
             Customised industrial fabrication and precast mould solutions.
           </p>
 
-          <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:items-center sm:gap-3">
             <Link
               href="/categories"
-              className="inline-flex items-center justify-center gap-2.5 bg-brand px-7 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white shadow-sm transition-colors hover:bg-brand-deep"
+              className="inline-flex items-center justify-center gap-2.5 bg-brand px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white shadow-sm transition-colors hover:bg-brand-deep sm:px-7 sm:py-4"
             >
               <span>Explore Our Categories</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2.5 border border-brand/35 bg-white/95 px-7 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-brand-deep transition-colors hover:border-brand hover:bg-brand-light"
+              className="inline-flex items-center justify-center gap-2.5 border border-brand/35 bg-white/95 px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-brand-deep transition-colors hover:border-brand hover:bg-brand-light sm:px-7 sm:py-4"
             >
               <span>Get in Touch</span>
             </Link>
           </div>
+        </div>
+      </div>
+
+      {/* Dedicated Mobile & Tablet (< lg) Crane + Lowering Cabin Stage */}
+      <div className="relative z-10 w-full overflow-hidden border-t border-line bg-brand-light/30 lg:hidden">
+        <div className="w-[145%] -ml-[45%] sm:w-full sm:ml-0">
+          <CraneVisualStage className="w-full" />
         </div>
       </div>
     </section>
