@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-graphite: #0b0c10;
-  --color-charcoal: #14161d;
-  --color-steel: #222631;
-  --color-silver: #b8bdc7;
-  --color-offwhite: #f3f2ee;
-  --color-accent: #e85d26;
-  --color-brand-navy: #1d1b4b;
+  --color-brand: #0057b8;
+  --color-brand-deep: #003b80;
+  --color-brand-light: #eaf4ff;
+  --color-surface: #f5f8fc;
+  --color-ink: #172b4d;
+  --color-ink-muted: #4a5d7a;
+  --color-line: #d6e4f5;
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -16,15 +16,15 @@
 
 @layer base {
   html {
-    background-color: #0b0c10;
-    color: #f3f2ee;
+    background-color: #ffffff;
+    color: #172b4d;
     overflow-x: clip;
     scroll-behavior: auto;
   }
 
   body {
-    background-color: #0b0c10;
-    color: #f3f2ee;
+    background-color: #ffffff;
+    color: #172b4d;
     font-family: var(--font-sans);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
@@ -32,41 +32,39 @@
   }
 
   ::selection {
-    background-color: #e85d26;
-    color: #0b0c10;
+    background-color: #0057b8;
+    color: #ffffff;
   }
 
   :focus-visible {
-    outline: 2px solid #e85d26;
+    outline: 2px solid #0057b8;
     outline-offset: 3px;
   }
 }
 
-/* Blueprint engineering grid textures */
-.bg-blueprint-dark {
+/* Subtle engineering blueprint grid on white / light-blue */
+.bg-engineering-grid {
   background-image:
-    linear-gradient(to right, rgba(184, 189, 199, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(184, 189, 199, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 87, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 87, 184, 0.055) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
-.bg-blueprint-light {
-  background-image:
-    linear-gradient(to right, rgba(20, 22, 29, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 22, 29, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
+/* Angled architectural image clip utilities */
+.clip-diagonal-right {
+  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
 }
 
-/* Subtle brushed metallic sheen */
-.bg-metallic-sheen {
-  background: radial-gradient(
-    ellipse 80% 50% at 50% 0%,
-    rgba(184, 189, 199, 0.12),
-    transparent 70%
-  );
+.clip-chamfer {
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
 }
 
-/* Reduced motion support */
+@media (max-width: 1023px) {
+  .clip-diagonal-right {
+    clip-path: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

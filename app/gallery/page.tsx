@@ -26,9 +26,10 @@ export default function GalleryPage() {
         subtitle="A direct look at our precast moulds, casting tables, bridge girder formwork, industrial sheds, and mild steel fabrication works."
         imageSrc="/images/gallery/precast-retaining-wall-mould.webp"
         imageAlt="MountainTop Fabricators fabrication gallery"
+        variant="framed-grid"
       />
 
-      <section className="bg-graphite py-16 sm:py-24 bg-blueprint-dark">
+      <section className="bg-surface py-16 sm:py-24 bg-engineering-grid">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <GalleryClient photos={GALLERY_PHOTOS} />
         </div>

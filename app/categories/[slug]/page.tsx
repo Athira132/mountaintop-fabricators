@@ -5,9 +5,17 @@ import { ArrowUpRight, CheckCircle2, MessageSquare } from "lucide-react";
 import { CATEGORIES, getCategoryBySlug } from "@/config/categories";
 import { buildWhatsAppUrl } from "@/config/site";
 import { createPageMetadata } from "@/config/seo";
-import { PageHero } from "@/components/PageHero";
+import { PageHero, type HeroVariant } from "@/components/PageHero";
 import { ContactCTA } from "@/components/ContactCTA";
 import { RevealBlock, BlueprintRule } from "@/components/ScrollAnimations";
+
+const CATEGORY_HERO_VARIANTS: Record<string, HeroVariant> = {
+  "precast-moulds": "chamfer-banner",
+  "precast-casting-tables": "layered",
+  "bridge-girder-moulds": "split-angled",
+  "industrial-sheds": "framed-grid",
+  "ms-fabrication-works": "chamfer-banner",
+};
 
 export function generateStaticParams() {
   return CATEGORIES.map((cat) => ({ slug: cat.slug }));
@@ -50,40 +58,45 @@ export default async function CategoryDetailPage({
   }
 
   const relatedCategories = CATEGORIES.filter((c) => c.slug !== category.slug);
+  const heroVariant = CATEGORY_HERO_VARIANTS[category.slug] || "chamfer-banner";
+  const secondaryImage = category.images[1];
 
   return (
     <>
       <PageHero
-        eyebrow={`Division ${category.number} · ${category.title}`}
+        eyebrow={category.title}
         title={category.heroTitle}
         subtitle={category.heroSubtitle}
         imageSrc={category.heroImage.src}
         imageAlt={category.heroImage.alt}
+        secondaryImageSrc={secondaryImage?.src}
+        secondaryImageAlt={secondaryImage?.alt}
+        variant={heroVariant}
         backHref="/categories"
         backLabel="All Categories"
       />
 
-      {/* Introduction & Capabilities — Light Section */}
-      <section className="bg-offwhite py-20 text-graphite sm:py-28 bg-blueprint-light">
+      {/* Introduction & Capabilities — White Section */}
+      <section className="bg-white py-20 text-ink sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <RevealBlock className="lg:col-span-6 space-y-6">
-              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.24em] text-accent">
-                <span className="h-px w-8 bg-accent" />
+              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand">
+                <span className="h-px w-8 bg-brand" />
                 <span>Overview</span>
               </div>
-              <h2 className="font-display text-3xl font-bold uppercase tracking-tight text-graphite sm:text-5xl leading-[0.98]">
+              <h2 className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-5xl leading-[1.02]">
                 {category.title}
               </h2>
               <BlueprintRule />
-              <p className="text-base leading-relaxed text-steel sm:text-lg">
+              <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
                 {category.intro}
               </p>
 
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   href={`/contact?category=${encodeURIComponent(category.title)}`}
-                  className="inline-flex items-center gap-2.5 bg-graphite px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-offwhite transition-colors hover:bg-accent hover:text-graphite"
+                  className="inline-flex items-center gap-2.5 bg-brand px-7 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-brand-deep"
                 >
                   <span>Enquire About {category.shortTitle}</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -94,9 +107,9 @@ export default async function CategoryDetailPage({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-graphite/30 px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-graphite transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex items-center gap-2 border border-brand/35 px-6 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-brand-deep transition-colors hover:border-brand hover:bg-brand-light"
                 >
-                  <MessageSquare className="h-4 w-4 text-accent" />
+                  <MessageSquare className="h-4 w-4 text-brand" />
                   <span>WhatsApp</span>
                 </a>
               </div>
@@ -106,28 +119,28 @@ export default async function CategoryDetailPage({
               delay={0.1}
               className="lg:col-span-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-1"
             >
-              <div className="border border-graphite/15 bg-white p-7 shadow-sm">
-                <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-accent">
+              <div className="border border-line bg-surface p-7">
+                <h3 className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand">
                   Fabrication Capabilities
                 </h3>
-                <ul className="space-y-3 text-sm text-steel">
+                <ul className="space-y-3 text-sm text-ink-muted">
                   {category.capabilities.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="border border-graphite/15 bg-white p-7 shadow-sm">
-                <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-accent">
+              <div className="border border-line bg-brand-light/45 p-7">
+                <h3 className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand-deep">
                   General Applications
                 </h3>
-                <ul className="space-y-3 text-sm text-steel">
+                <ul className="space-y-3 text-sm text-ink-muted">
                   {category.applications.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-graphite" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-brand" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -138,15 +151,15 @@ export default async function CategoryDetailPage({
         </div>
       </section>
 
-      {/* Relevant Product & Fabrication Photographs — Dark Section */}
-      <section className="bg-graphite py-20 text-offwhite sm:py-28 bg-blueprint-dark">
+      {/* Relevant Product & Fabrication Photographs — Light Blue Section */}
+      <section className="border-t border-line bg-brand-light/45 py-20 text-ink sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <RevealBlock className="mb-12 space-y-3">
-            <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.24em] text-accent">
-              <span className="inline-block h-1.5 w-1.5 bg-accent" />
+            <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand">
+              <span className="inline-block h-1.5 w-1.5 bg-brand" />
               <span>Fabrication Showcase</span>
             </div>
-            <h2 className="font-display text-3xl font-bold uppercase tracking-tight text-offwhite sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-4xl">
               {category.title} Applications
             </h2>
           </RevealBlock>
@@ -162,9 +175,9 @@ export default async function CategoryDetailPage({
               <RevealBlock
                 key={img.src}
                 delay={i * 0.08}
-                className="group overflow-hidden border border-silver/15 bg-charcoal"
+                className="group overflow-hidden border border-line bg-white shadow-sm"
               >
-                <div className="relative aspect-[4/3] w-full bg-graphite">
+                <div className="relative aspect-[4/3] w-full bg-surface">
                   <Image
                     src={img.src}
                     alt={img.alt}
@@ -174,13 +187,11 @@ export default async function CategoryDetailPage({
                   />
                 </div>
                 {img.label && (
-                  <div className="flex items-center justify-between border-t border-silver/15 px-5 py-4">
-                    <span className="font-display text-base font-semibold uppercase tracking-wide text-offwhite">
+                  <div className="flex items-center justify-between border-t border-line px-5 py-4">
+                    <span className="font-display text-base font-semibold tracking-tight text-brand-deep">
                       {img.label}
                     </span>
-                    <span className="font-mono text-xs text-accent">
-                      0{i + 1}
-                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-brand opacity-70" />
                   </div>
                 )}
               </RevealBlock>
@@ -190,15 +201,15 @@ export default async function CategoryDetailPage({
       </section>
 
       {/* Related Categories Navigation */}
-      <section className="border-t border-silver/15 bg-charcoal py-16 text-offwhite">
+      <section className="border-t border-line bg-white py-16 text-ink">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex items-center justify-between">
-            <h2 className="font-mono text-xs uppercase tracking-[0.22em] text-silver">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-brand">
               Other Fabrication Divisions
             </h2>
             <Link
               href="/categories"
-              className="font-mono text-xs uppercase tracking-wider text-accent hover:underline"
+              className="font-mono text-xs uppercase tracking-wider text-brand hover:underline"
             >
               View All
             </Link>
@@ -208,17 +219,12 @@ export default async function CategoryDetailPage({
               <Link
                 key={rel.slug}
                 href={rel.href}
-                className="group flex items-center justify-between border border-silver/15 bg-graphite p-5 transition-colors hover:border-accent"
+                className="group flex items-center justify-between border border-line bg-surface p-5 transition-colors hover:border-brand hover:bg-brand-light/40"
               >
-                <div>
-                  <span className="block font-mono text-[11px] text-accent">
-                    {rel.number}
-                  </span>
-                  <span className="mt-1 block font-display text-lg font-semibold uppercase text-offwhite group-hover:text-accent transition-colors">
-                    {rel.title}
-                  </span>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-silver group-hover:text-accent" />
+                <span className="font-display text-lg font-semibold text-brand-deep group-hover:text-brand transition-colors">
+                  {rel.title}
+                </span>
+                <ArrowUpRight className="h-4 w-4 text-brand" />
               </Link>
             ))}
           </div>

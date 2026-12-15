@@ -6,7 +6,7 @@ Industrial fabrication and customised precast mould manufacturing website for **
 
 - **Framework:** Next.js 15 (App Router) & TypeScript
 - **UI & Styling:** React 19, Tailwind CSS v4, Lucide React
-- **3D & Animations:** Three.js, React Three Fiber, GSAP + ScrollTrigger, Motion, Lenis
+- **Animations & Smooth Scroll:** GSAP + ScrollTrigger, Motion, Lenis
 
 ## Project Structure
 

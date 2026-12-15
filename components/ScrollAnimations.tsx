@@ -28,14 +28,14 @@ export function RevealBlock({
 
     const ctx = gsap.context(() => {
       gsap.from(el, {
-        y: 28,
+        y: 22,
         opacity: 0,
-        duration: 0.75,
+        duration: 0.65,
         delay,
         ease: "power3.out",
         scrollTrigger: {
           trigger: el,
-          start: "top 86%",
+          start: "top 88%",
           once: true,
         },
       });
@@ -67,11 +67,11 @@ export function BlueprintRule({ className = "" }: { className?: string }) {
       gsap.from(el, {
         scaleX: 0,
         transformOrigin: "left center",
-        duration: 0.9,
+        duration: 0.8,
         ease: "power3.out",
         scrollTrigger: {
           trigger: el,
-          start: "top 90%",
+          start: "top 92%",
           once: true,
         },
       });
@@ -83,7 +83,7 @@ export function BlueprintRule({ className = "" }: { className?: string }) {
   return (
     <div
       ref={ref}
-      className={`h-px w-full bg-gradient-to-r from-accent/70 via-silver/25 to-transparent ${className}`}
+      className={`h-0.5 w-24 bg-gradient-to-r from-brand via-brand/40 to-transparent ${className}`}
     />
   );
 }

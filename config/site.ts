@@ -41,8 +41,8 @@ export const COMPANY_INFO = {
   logo: {
     src: "/images/logo/mountaintop-logo.png",
     alt: "MountainTop Fabricators Official Logo",
-    width: 1599,
-    height: 1066,
+    width: 640,
+    height: 427,
   },
 } as const;
 

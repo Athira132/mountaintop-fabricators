@@ -4,7 +4,6 @@ import "./globals.css";
 import { COMPANY_INFO, SITE_URL } from "@/config/site";
 import { getLocalBusinessJsonLd } from "@/config/seo";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
-import { OpeningLoader } from "@/components/OpeningLoader";
 import { Navbar } from "@/components/Navbar";
 import { PageTransition } from "@/components/PageTransition";
 import { Footer } from "@/components/Footer";
@@ -49,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0c10",
+  themeColor: "#0057B8",
   width: "device-width",
   initialScale: 1,
 };
@@ -66,13 +65,12 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-graphite text-offwhite antialiased selection:bg-accent selection:text-graphite">
+      <body className="min-h-screen bg-white text-ink antialiased selection:bg-brand selection:text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <SmoothScrollProvider>
-          <OpeningLoader />
           <Navbar />
           <main id="main-content" className="min-h-screen">
             <PageTransition>{children}</PageTransition>

@@ -67,16 +67,16 @@ export function GalleryClient({ photos }: { photos: GalleryPhoto[] }) {
             key={photo.id}
             type="button"
             onClick={() => setActiveIndex(index)}
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{
-              duration: 0.45,
-              delay: Math.min((index % 4) * 0.06, 0.24),
+              duration: 0.4,
+              delay: Math.min((index % 4) * 0.05, 0.2),
               ease: [0.22, 1, 0.36, 1],
             }}
-            aria-label={`Open gallery image ${index + 1} of ${photos.length}`}
-            className="group relative aspect-[4/3] w-full overflow-hidden border border-silver/15 bg-charcoal p-2 transition-colors duration-300 hover:border-accent focus-visible:outline-accent"
+            aria-label="Open photograph in lightbox"
+            className="group relative aspect-[4/3] w-full overflow-hidden border border-line bg-white p-2 shadow-sm transition-all duration-300 hover:border-brand hover:shadow-md focus-visible:outline-brand"
           >
             <div className="relative h-full w-full">
               <Image
@@ -91,7 +91,7 @@ export function GalleryClient({ photos }: { photos: GalleryPhoto[] }) {
         ))}
       </div>
 
-      {/* Full-Screen Lightbox */}
+      {/* Full-Screen Lightbox (Bright Blue & White) */}
       <AnimatePresence>
         {activePhoto !== null && activeIndex !== null && (
           <motion.div
@@ -99,25 +99,21 @@ export function GalleryClient({ photos }: { photos: GalleryPhoto[] }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.22 }}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
             role="dialog"
             aria-modal="true"
             aria-label="Full-screen image viewer"
-            className="fixed inset-0 z-50 flex flex-col justify-between bg-graphite/96 backdrop-blur-xl p-4 sm:p-6"
+            className="fixed inset-0 z-50 flex flex-col justify-between bg-surface/96 backdrop-blur-xl p-4 sm:p-6"
           >
             {/* Top Bar */}
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-silver">
-                {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                {String(photos.length).padStart(2, "0")}
-              </span>
+            <div className="flex items-center justify-end">
               <button
                 type="button"
                 onClick={closeLightbox}
                 aria-label="Close lightbox"
-                className="inline-flex h-11 w-11 items-center justify-center border border-silver/25 bg-charcoal text-offwhite transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex h-11 w-11 items-center justify-center border border-line bg-white text-brand-deep shadow-sm transition-colors hover:border-brand hover:bg-brand hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -129,7 +125,7 @@ export function GalleryClient({ photos }: { photos: GalleryPhoto[] }) {
                 type="button"
                 onClick={showPrev}
                 aria-label="Previous photograph"
-                className="absolute left-0 z-10 inline-flex h-11 w-11 items-center justify-center border border-silver/25 bg-charcoal/85 text-offwhite transition-colors hover:border-accent hover:text-accent sm:left-2"
+                className="absolute left-0 z-10 inline-flex h-11 w-11 items-center justify-center border border-line bg-white/95 text-brand-deep shadow-sm transition-colors hover:border-brand hover:bg-brand hover:text-white sm:left-2"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -149,14 +145,14 @@ export function GalleryClient({ photos }: { photos: GalleryPhoto[] }) {
                 type="button"
                 onClick={showNext}
                 aria-label="Next photograph"
-                className="absolute right-0 z-10 inline-flex h-11 w-11 items-center justify-center border border-silver/25 bg-charcoal/85 text-offwhite transition-colors hover:border-accent hover:text-accent sm:right-2"
+                className="absolute right-0 z-10 inline-flex h-11 w-11 items-center justify-center border border-line bg-white/95 text-brand-deep shadow-sm transition-colors hover:border-brand hover:bg-brand hover:text-white sm:right-2"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
             </div>
 
             {/* Bottom Hint */}
-            <div className="text-center font-mono text-[11px] uppercase tracking-[0.2em] text-silver/60">
+            <div className="text-center font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
               Use arrow keys or swipe to navigate · Esc to close
             </div>
           </motion.div>

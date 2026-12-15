@@ -8,7 +8,6 @@ export interface CategoryImage {
 
 export interface CategoryItem {
   slug: string;
-  number: string;
   title: string;
   shortTitle: string;
   href: string;
@@ -30,13 +29,12 @@ export interface CategoryItem {
 export const CATEGORIES: CategoryItem[] = [
   {
     slug: "precast-moulds",
-    number: "01",
     title: "Precast Moulds",
     shortTitle: "Precast Moulds",
     href: "/categories/precast-moulds",
     summary:
       "Customised steel moulds engineered for repeatable dimensional accuracy across precast concrete elements.",
-    heroTitle: "CUSTOMISED PRECAST MOULDS.",
+    heroTitle: "Customised Precast Moulds",
     heroSubtitle:
       "Precision steel formwork designed for clean demoulding, structural rigidity, and consistent precast production.",
     intro:
@@ -98,13 +96,12 @@ export const CATEGORIES: CategoryItem[] = [
   },
   {
     slug: "precast-casting-tables",
-    number: "02",
     title: "Precast Casting Tables",
     shortTitle: "Casting Tables",
     href: "/categories/precast-casting-tables",
     summary:
       "Heavy-duty steel casting tables engineered for flat, rigid, and reliable precast panel production.",
-    heroTitle: "PRECAST CASTING TABLES.",
+    heroTitle: "Precast Casting Tables",
     heroSubtitle:
       "Flatness-focused structural steel tables built for demanding precast concrete casting yards.",
     intro:
@@ -158,13 +155,12 @@ export const CATEGORIES: CategoryItem[] = [
   },
   {
     slug: "bridge-girder-moulds",
-    number: "03",
     title: "Bridge Girder Moulds",
     shortTitle: "Bridge Girder Moulds",
     href: "/categories/bridge-girder-moulds",
     summary:
       "Heavy steel formwork systems fabricated for infrastructure and bridge girder casting.",
-    heroTitle: "BRIDGE GIRDER MOULDS.",
+    heroTitle: "Bridge Girder Moulds",
     heroSubtitle:
       "Heavy-scale steel shuttering and formwork built for infrastructure girder fabrication.",
     intro:
@@ -217,13 +213,12 @@ export const CATEGORIES: CategoryItem[] = [
   },
   {
     slug: "industrial-sheds",
-    number: "04",
     title: "Industrial Sheds",
     shortTitle: "Industrial Sheds",
     href: "/categories/industrial-sheds",
     summary:
       "Structural steel industrial sheds and PEB shed fabrication for factories, warehouses, and casting yards.",
-    heroTitle: "INDUSTRIAL & PEB SHEDS.",
+    heroTitle: "Industrial & PEB Sheds",
     heroSubtitle:
       "Structural steel frameworks engineered for wide-span industrial operations and manufacturing facilities.",
     intro:
@@ -277,13 +272,12 @@ export const CATEGORIES: CategoryItem[] = [
   },
   {
     slug: "ms-fabrication-works",
-    number: "05",
     title: "MS Fabrication Works",
     shortTitle: "MS Fabrication",
     href: "/categories/ms-fabrication-works",
     summary:
       "Customised mild steel fabrication for structural assemblies, lifting beams, and industrial enclosures.",
-    heroTitle: "MS FABRICATION WORKS.",
+    heroTitle: "MS Fabrication Works",
     heroSubtitle:
       "Customised mild steel engineering across structural components, site utilities, and industrial assemblies.",
     intro:

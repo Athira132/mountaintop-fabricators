@@ -8,21 +8,21 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-silver/15 bg-graphite text-offwhite bg-blueprint-dark">
+    <footer className="border-t border-line bg-brand-light text-ink bg-engineering-grid">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-6">
-            <Link href="/" className="inline-block bg-offwhite px-4 py-2.5">
+          <div className="lg:col-span-4 space-y-5">
+            <Link href="/" className="inline-block">
               <Image
                 src={COMPANY_INFO.logo.src}
                 alt={COMPANY_INFO.logo.alt}
-                width={160}
-                height={107}
-                className="h-12 w-auto object-contain"
+                width={170}
+                height={113}
+                className="h-14 w-auto object-contain"
               />
             </Link>
-            <p className="max-w-sm text-sm leading-relaxed text-silver">
+            <p className="max-w-sm text-sm leading-relaxed text-ink-muted">
               Industrial fabrication and customised precast mould manufacturing
               in Hosur, Tamil Nadu. Engineered for structural strength and
               dimensional precision.
@@ -33,7 +33,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="MountainTop Fabricators on Facebook"
-                className="inline-flex items-center gap-2 border border-silver/20 bg-charcoal px-4 py-2 text-xs font-mono uppercase tracking-wider text-silver transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex items-center gap-2 border border-brand/25 bg-white px-4 py-2 text-xs font-mono uppercase tracking-wider text-brand-deep transition-colors hover:bg-brand hover:text-white"
               >
                 <svg
                   className="h-4 w-4 fill-current"
@@ -50,7 +50,7 @@ export function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-2 space-y-4">
-            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand">
               Navigation
             </h2>
             <ul className="space-y-2.5 text-sm">
@@ -58,7 +58,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-silver transition-colors hover:text-offwhite"
+                    className="text-ink-muted transition-colors hover:text-brand"
                   >
                     {link.label}
                   </Link>
@@ -69,7 +69,7 @@ export function Footer() {
 
           {/* Categories */}
           <div className="lg:col-span-3 space-y-4">
-            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand">
               Categories
             </h2>
             <ul className="space-y-2.5 text-sm">
@@ -77,12 +77,9 @@ export function Footer() {
                 <li key={cat.slug}>
                   <Link
                     href={cat.href}
-                    className="group flex items-center gap-2 text-silver transition-colors hover:text-offwhite"
+                    className="text-ink-muted transition-colors hover:text-brand"
                   >
-                    <span className="font-mono text-[11px] text-accent/80">
-                      {cat.number}
-                    </span>
-                    <span>{cat.title}</span>
+                    {cat.title}
                   </Link>
                 </li>
               ))}
@@ -91,13 +88,13 @@ export function Footer() {
 
           {/* Contact Info */}
           <div className="lg:col-span-3 space-y-4">
-            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand">
               Facility & Contact
             </h2>
-            <div className="space-y-3 text-sm text-silver">
+            <div className="space-y-3 text-sm text-ink-muted">
               <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                <address className="not-italic leading-relaxed">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                <address className="not-italic leading-relaxed text-ink">
                   {COMPANY_INFO.name}
                   <br />
                   {COMPANY_INFO.address.line1}
@@ -106,13 +103,13 @@ export function Footer() {
                 </address>
               </div>
               <div className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                 <div className="flex flex-col gap-1">
                   {COMPANY_INFO.phones.map((phone) => (
                     <a
                       key={phone.raw}
                       href={phone.href}
-                      className="font-mono text-xs text-offwhite/90 hover:text-accent transition-colors"
+                      className="font-mono text-xs text-ink hover:text-brand transition-colors"
                     >
                       {phone.display}
                     </a>
@@ -120,10 +117,10 @@ export function Footer() {
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <Mail className="h-4 w-4 shrink-0 text-accent" />
+                <Mail className="h-4 w-4 shrink-0 text-brand" />
                 <a
                   href={COMPANY_INFO.email.href}
-                  className="text-offwhite/90 hover:text-accent transition-colors break-all"
+                  className="text-ink hover:text-brand transition-colors break-all"
                 >
                   {COMPANY_INFO.email.display}
                 </a>
@@ -133,11 +130,11 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-silver/15 pt-8 text-xs text-silver sm:flex-row sm:items-center">
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-brand/15 pt-8 text-xs text-ink-muted sm:flex-row sm:items-center">
           <p>
             © {year} {COMPANY_INFO.name}. All rights reserved.
           </p>
-          <p className="font-mono uppercase tracking-[0.16em] text-[11px] text-silver/80">
+          <p className="font-mono uppercase tracking-[0.14em] text-[11px] text-brand-deep">
             New SIDCO Industrial Estate · Hosur · Tamil Nadu
           </p>
         </div>
