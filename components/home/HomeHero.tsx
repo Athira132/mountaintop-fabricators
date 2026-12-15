@@ -177,13 +177,16 @@ export function HomeHero() {
             <span>Hosur · Tamil Nadu</span>
           </div>
 
-          <h1 className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-5xl lg:text-[4.25rem] leading-[1.03]">
-            Engineering Strength.
-            <br />
-            <span className="text-brand">Fabricating Possibilities.</span>
+          <h1 className="font-display text-4xl font-bold tracking-tight text-brand-deep sm:text-5xl lg:text-[4.25rem] leading-[1.03]">
+            MountainTop{" "}
+            <span className="text-brand">Fabricators</span>
           </h1>
 
-          <p className="max-w-lg text-sm leading-relaxed text-ink sm:text-lg">
+          <p className="font-display text-xl font-semibold tracking-tight text-brand-deep/90 sm:text-2xl lg:text-[1.75rem] leading-snug">
+            Engineering Strength. Fabricating Possibilities.
+          </p>
+
+          <p className="max-w-lg text-sm leading-relaxed text-ink sm:text-base">
             Customised industrial fabrication and precast mould solutions.
           </p>
 
