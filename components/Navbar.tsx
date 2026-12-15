@@ -80,7 +80,7 @@ export function Navbar() {
               width={COMPANY_INFO.logo.width}
               height={COMPANY_INFO.logo.height}
               priority
-              className="h-auto w-[180px] sm:w-[205px] lg:w-[248px] object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+              className="h-auto w-[96px] sm:w-[110px] lg:w-[128px] object-contain transition-transform duration-300 group-hover:scale-[1.01]"
             />
           </Link>
 
@@ -225,7 +225,7 @@ export function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="fixed inset-x-0 top-[96px] sm:top-[108px] bottom-0 z-50 overflow-y-auto bg-white border-t border-line lg:hidden">
+        <div className="fixed inset-x-0 top-[76px] sm:top-[84px] bottom-0 z-50 overflow-y-auto bg-white border-t border-line lg:hidden">
           <nav
             aria-label="Mobile Navigation"
             className="flex flex-col px-6 py-8 gap-2"

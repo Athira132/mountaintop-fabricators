@@ -19,7 +19,7 @@ export function Footer() {
                 alt={COMPANY_INFO.logo.alt}
                 width={COMPANY_INFO.logo.width}
                 height={COMPANY_INFO.logo.height}
-                className="h-auto w-[220px] sm:w-[250px] object-contain"
+                className="h-auto w-[115px] sm:w-[130px] object-contain"
               />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-ink-muted">
