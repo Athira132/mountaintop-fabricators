@@ -51,13 +51,28 @@ export function HomeHero() {
         ref={bgRef}
         className="absolute inset-0 z-0 will-change-transform"
       >
+        {/* Desktop & Tablet Landscape Hero */}
         <Image
           src="/images/heroes/hero-home.webp"
           alt="Structural steel truss and industrial fabrication by MountainTop Fabricators"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className="hidden md:block object-cover object-center"
+        />
+
+        {/* Mobile Portrait Hero with Subtle Readability Shade */}
+        <Image
+          src="/images/heroes/hero-home-mobile.webp"
+          alt="Structural steel truss and industrial fabrication by MountainTop Fabricators"
+          fill
+          priority
+          sizes="100vw"
+          className="block md:hidden object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-brand-deep/55 via-brand-deep/35 to-brand-deep/45 md:hidden"
         />
       </div>
 
