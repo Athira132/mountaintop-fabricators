@@ -1,20 +1,16 @@
 import { MapPin, Phone, Mail, ArrowUpRight } from "lucide-react";
 import { COMPANY_INFO } from "@/config/site";
-import { createPageMetadata } from "@/config/seo";
+import { createPageMetadata, getBreadcrumbJsonLd } from "@/config/seo";
 import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata = createPageMetadata({
-  title: "Contact Us | MountainTop Fabricators Hosur",
+  title: "Contact MountainTop Fabricators – Hosur, Tamil Nadu",
   description:
-    "Contact MountainTop Fabricators at Plot No. 2, New SIDCO Industrial Estate, Hosur – 635109, Tamil Nadu. Call +91 6360131435 or +91 9663492335 for fabrication enquiries.",
+    "Contact MountainTop Fabricators at New SIDCO Industrial Estate, Hosur, for enquiries about precast moulds, casting tables and industrial fabrication services.",
   path: "/contact",
-  keywords: [
-    "MountainTop Fabricators contact",
-    "Fabricators in Hosur phone number",
-    "New SIDCO Industrial Estate Hosur",
-  ],
-  ogImage: "/images/gallery/ms-spider-beam.webp",
+  ogImage: "/images/heroes/hero-contact.webp",
 });
 
 export default async function ContactPage({
@@ -28,8 +24,15 @@ export default async function ContactPage({
     `${COMPANY_INFO.name}, ${COMPANY_INFO.address.full}`
   );
 
+  const breadcrumb = getBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Contact Us", path: "/contact" },
+  ]);
+
   return (
     <>
+      <JsonLd data={breadcrumb} />
+
       <PageHero
         eyebrow="Get in Touch"
         title="Contact Our Workshop."
@@ -45,10 +48,9 @@ export default async function ContactPage({
             {/* Contact Details */}
             <div className="lg:col-span-5 space-y-8">
               <div className="space-y-3">
-                <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand">
-                  <span className="inline-block h-1.5 w-1.5 bg-brand" />
-                  <span>Direct Contact</span>
-                </div>
+                <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand">
+                  Direct Contact
+                </span>
                 <h2 className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-4xl">
                   {COMPANY_INFO.name}
                 </h2>

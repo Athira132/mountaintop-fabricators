@@ -2,28 +2,30 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CATEGORIES } from "@/config/categories";
-import { createPageMetadata } from "@/config/seo";
+import { createPageMetadata, getBreadcrumbJsonLd } from "@/config/seo";
 import { PageHero } from "@/components/PageHero";
 import { ContactCTA } from "@/components/ContactCTA";
 import { RevealBlock } from "@/components/ScrollAnimations";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata = createPageMetadata({
-  title: "Fabrication Categories | Precast Moulds, Tables & Sheds",
+  title: "Precast Moulds & Industrial Fabrication Solutions in Hosur",
   description:
-    "Explore MountainTop Fabricators' five core divisions in Hosur: Precast Moulds, Precast Casting Tables, Bridge Girder Moulds, Industrial Sheds, and MS Fabrication Works.",
+    "Explore customised precast moulds, casting tables, bridge girder moulds, industrial sheds and MS fabrication solutions from MountainTop Fabricators.",
   path: "/categories",
-  keywords: [
-    "Precast mould manufacturers in Hosur",
-    "Precast casting table manufacturers",
-    "Bridge girder mould manufacturers",
-    "Industrial shed fabrication in Hosur",
-    "MS fabrication works in Hosur",
-  ],
+  ogImage: "/images/heroes/hero-categories.webp",
 });
 
 export default function CategoriesPage() {
+  const breadcrumb = getBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Categories", path: "/categories" },
+  ]);
+
   return (
     <>
+      <JsonLd data={breadcrumb} />
+
       <PageHero
         eyebrow="Fabrication Divisions"
         title="Industrial Solutions. Engineered to Perform."
@@ -80,7 +82,7 @@ export default function CategoriesPage() {
                       href={cat.href}
                       className="inline-flex items-center gap-2.5 bg-brand px-7 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-brand-deep"
                     >
-                      <span>Explore {cat.shortTitle}</span>
+                      <span>Explore {cat.title}</span>
                       <ArrowUpRight className="h-4 w-4" />
                     </Link>
                   </div>

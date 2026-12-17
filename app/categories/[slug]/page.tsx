@@ -4,10 +4,15 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, CheckCircle2, MessageSquare } from "lucide-react";
 import { CATEGORIES, getCategoryBySlug } from "@/config/categories";
 import { buildWhatsAppUrl } from "@/config/site";
-import { createPageMetadata } from "@/config/seo";
+import {
+  createPageMetadata,
+  getBreadcrumbJsonLd,
+  getCategoryServiceJsonLd,
+} from "@/config/seo";
 import { PageHero, type HeroAnimationStyle } from "@/components/PageHero";
 import { ContactCTA } from "@/components/ContactCTA";
 import { RevealBlock } from "@/components/ScrollAnimations";
+import { JsonLd } from "@/components/JsonLd";
 
 const CATEGORY_HERO_CONFIG: Record<
   string,
@@ -53,7 +58,7 @@ export async function generateMetadata({
   const category = getCategoryBySlug(slug);
   if (!category) {
     return createPageMetadata({
-      title: "Category Not Found",
+      title: "Category Not Found – MountainTop Fabricators",
       description: "Fabrication category not found.",
       path: "/categories",
     });
@@ -63,8 +68,7 @@ export async function generateMetadata({
     title: category.seo.title,
     description: category.seo.description,
     path: category.href,
-    keywords: category.seo.keywords,
-    ogImage: category.heroImage.src,
+    ogImage: CATEGORY_HERO_CONFIG[category.slug]?.src || category.heroImage.src,
   });
 }
 
@@ -83,8 +87,18 @@ export default async function CategoryDetailPage({
   const relatedCategories = CATEGORIES.filter((c) => c.slug !== category.slug);
   const heroCfg = CATEGORY_HERO_CONFIG[category.slug];
 
+  const breadcrumb = getBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Categories", path: "/categories" },
+    { name: category.title, path: category.href },
+  ]);
+  const serviceJsonLd = getCategoryServiceJsonLd(category);
+
   return (
     <>
+      <JsonLd data={breadcrumb} />
+      <JsonLd data={serviceJsonLd} />
+
       <PageHero
         eyebrow={category.title}
         title={category.heroTitle}
@@ -116,7 +130,7 @@ export default async function CategoryDetailPage({
                   href={`/contact?category=${encodeURIComponent(category.title)}`}
                   className="inline-flex items-center gap-2.5 bg-brand px-7 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-brand-deep"
                 >
-                  <span>Enquire About {category.shortTitle}</span>
+                  <span>Enquire About {category.title}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <a
@@ -172,19 +186,28 @@ export default async function CategoryDetailPage({
       {/* Relevant Product & Fabrication Photographs — Light Blue Section */}
       <section className="border-t border-line bg-brand-light/45 py-20 text-ink sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <RevealBlock className="mb-12 space-y-3">
-            <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand">
-              Fabrication Showcase
-            </span>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-4xl">
-              {category.title} Applications
-            </h2>
+          <RevealBlock className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="space-y-3">
+              <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand">
+                Fabrication Showcase
+              </span>
+              <h2 className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-4xl">
+                {category.title} Applications
+              </h2>
+            </div>
+            <Link
+              href="/gallery"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-brand hover:text-brand-deep"
+            >
+              <span>View Full Project Gallery</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </RevealBlock>
 
           <div
             className={`grid grid-cols-1 gap-8 ${
               category.images.length >= 3
-                ? "md:grid-cols-3"
+                ? "md:grid-cols-2 lg:grid-cols-3"
                 : "md:grid-cols-2"
             }`}
           >
@@ -228,7 +251,7 @@ export default async function CategoryDetailPage({
               href="/categories"
               className="font-mono text-xs uppercase tracking-wider text-brand hover:underline"
             >
-              View All
+              View All Categories
             </Link>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

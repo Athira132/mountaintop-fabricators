@@ -22,7 +22,6 @@ export interface CategoryItem {
   seo: {
     title: string;
     description: string;
-    keywords: string[];
   };
 }
 
@@ -36,24 +35,24 @@ export const CATEGORIES: CategoryItem[] = [
       "Customised steel moulds engineered for repeatable dimensional accuracy across precast concrete elements.",
     heroTitle: "Customised Precast Moulds",
     heroSubtitle:
-      "Precision steel formwork designed for clean demoulding, structural rigidity, and consistent precast production.",
+      "Precision steel formwork from precast mould manufacturers in Hosur, built for clean demoulding and consistent precast concrete production.",
     intro:
-      "MountainTop Fabricators manufactures customised precast moulds in Hosur tailored to project drawings and concrete casting workflows. Built from heavy-duty mild steel plates and stiffeners, each mould is fabricated for repeatable alignment and clean surface finish.",
+      "As dedicated precast mould manufacturers in Hosur, MountainTop Fabricators builds customised steel moulds for precast concrete plants across Tamil Nadu and South India. From precast boundary wall moulds and compound wall moulds to chamber moulds, retaining wall moulds, box culvert moulds, and rubber mould making for wall panels, every mould is fabricated to project drawings.",
     capabilities: [
-      "Customised mould fabrication based on project requirements and structural drawings",
-      "Precision-cut steel plates with reinforced stiffener ribs for dimensional stability",
-      "Hinged, bolted, or modular side-wall assemblies for practical demoulding",
-      "Fabricated to support repetitive precast yard casting cycles",
+      "Customised steel moulds fabricated to project drawings and concrete casting workflows",
+      "Precision-cut mild steel plates with reinforced stiffener ribs for dimensional stability",
+      "Box culvert mould fabrication, precast chamber moulds, and precast wall panel moulds",
+      "Rubber mould making for decorative wall panels and architectural precast elements",
     ],
     applications: [
-      "Precast boundary wall panels and posts",
-      "Precast inspection and utility chambers",
-      "Precast retaining wall segments",
-      "Custom architectural and infrastructure precast elements",
+      "Precast boundary wall moulds and precast compound wall moulds",
+      "Precast chamber moulds and box culvert moulds",
+      "Precast retaining wall moulds",
+      "Decorative precast wall panel and jali moulds",
     ],
     heroImage: {
       src: "/images/gallery/precast-boundary-wall-mould.webp",
-      alt: "Precast boundary wall mould fabricated by MountainTop Fabricators",
+      alt: "Precast boundary wall mould fabricated by MountainTop Fabricators in Hosur",
       width: 1280,
       height: 720,
       label: "Precast Boundary Wall Mould",
@@ -61,14 +60,14 @@ export const CATEGORIES: CategoryItem[] = [
     images: [
       {
         src: "/images/gallery/precast-boundary-wall-mould.webp",
-        alt: "Precast boundary wall mould fabrication",
+        alt: "Precast boundary wall and compound wall mould fabrication",
         width: 1280,
         height: 720,
         label: "Precast Boundary Wall",
       },
       {
         src: "/images/gallery/precast-chamber-mould.webp",
-        alt: "Precast chamber mould fabrication",
+        alt: "Precast chamber mould fabrication in Hosur",
         width: 720,
         height: 1600,
         label: "Precast Chamber Mould",
@@ -80,18 +79,18 @@ export const CATEGORIES: CategoryItem[] = [
         height: 864,
         label: "Precast Retaining Wall",
       },
+      {
+        src: "/images/gallery/box-culvert-mould.webp",
+        alt: "Box culvert mould steel fabrication",
+        width: 720,
+        height: 1600,
+        label: "Box Culvert Mould",
+      },
     ],
     seo: {
-      title: "Precast Moulds | Precast Mould Manufacturers in Hosur",
+      title: "Precast Mould Manufacturers in Hosur – MountainTop Fabricators",
       description:
-        "Customised precast moulds manufactured in Hosur by MountainTop Fabricators, including precast boundary wall moulds, chamber moulds, and retaining wall moulds.",
-      keywords: [
-        "Precast mould manufacturers in Hosur",
-        "Customised precast moulds",
-        "Precast boundary wall moulds",
-        "Precast chamber moulds",
-        "Precast retaining wall moulds",
-      ],
+        "Explore customised precast concrete moulds, boundary wall moulds, chamber moulds, retaining wall moulds and box culvert moulds in Hosur.",
     },
   },
   {
@@ -100,23 +99,23 @@ export const CATEGORIES: CategoryItem[] = [
     shortTitle: "Casting Tables",
     href: "/categories/precast-casting-tables",
     summary:
-      "Heavy-duty steel casting tables engineered for flat, rigid, and reliable precast panel production.",
+      "Heavy-duty steel casting tables and tilting tables engineered for flat, rigid precast panel production.",
     heroTitle: "Precast Casting Tables",
     heroSubtitle:
-      "Flatness-focused structural steel tables built for demanding precast concrete casting yards.",
+      "Flatness-focused steel casting tables and tilting tables built for demanding precast concrete casting yards.",
     intro:
-      "Our precast casting tables are fabricated to provide a stable, level casting surface for large-format precast concrete panels and custom elements. Designed with robust under-frame steel sections and precision-welded deck plates, they support reliable yard operations.",
+      "MountainTop Fabricators is a trusted precast casting table manufacturer in Hosur, supplying steel casting tables and precast tilting tables for concrete panel and slab production. Our recent casting table supply and installation and tilting table installation projects for AVS Precast reflect our focus on rigid under-frames, smooth steel casting decks, and practical site execution.",
     capabilities: [
-      "Custom table lengths and widths tailored to plant layout and element sizes",
+      "Customised precast casting tables and concrete casting tables tailored to plant layout",
+      "Precast tilting table fabrication and site installation support",
       "Reinforced structural steel under-frame for rigid deck support",
-      "Smooth steel casting surface for clean concrete finish",
-      "Integration-ready for side shutters and edge formwork",
+      "Casting table supply and installation proven at sites including AVS Precast",
     ],
     applications: [
       "Precast wall panel and slab production",
       "Modular precast building components",
-      "Customised precast yard setups",
-      "Multi-element batch casting workflows",
+      "Tilting table setups for vertical demoulding workflows",
+      "Customised precast yard setups across Tamil Nadu and South India",
     ],
     heroImage: {
       src: "/images/gallery/precast-casting-table-primary.webp",
@@ -127,30 +126,31 @@ export const CATEGORIES: CategoryItem[] = [
     },
     images: [
       {
-        src: "/images/gallery/precast-casting-table-primary.webp",
-        alt: "Precast casting table steel structure",
-        width: 950,
-        height: 719,
-        label: "Precast Casting Table",
+        src: "/images/gallery/precast-casting-table-avs-precast.webp",
+        alt: "Casting table supply and installation at AVS Precast",
+        width: 1280,
+        height: 576,
+        label: "Casting Table – AVS Precast",
       },
       {
-        src: "/images/gallery/hero-precast-peb.webp",
-        alt: "Precast casting tables and customised precast moulds inside PEB shed",
+        src: "/images/gallery/tilting-table-avs-precast.webp",
+        alt: "Tilting table installation at AVS Precast",
         width: 1600,
-        height: 1200,
-        label: "Casting Table & Mould Setup",
+        height: 720,
+        label: "Tilting Table – AVS Precast",
+      },
+      {
+        src: "/images/gallery/precast-casting-table-primary.webp",
+        alt: "Steel casting table fabrication in Hosur",
+        width: 950,
+        height: 719,
+        label: "Steel Casting Table",
       },
     ],
     seo: {
-      title: "Precast Casting Tables | Precast Casting Table Manufacturers",
+      title: "Precast Casting & Tilting Tables – MountainTop Fabricators",
       description:
-        "Heavy-duty precast casting tables and customised manufacturing solutions by MountainTop Fabricators in Hosur, Tamil Nadu.",
-      keywords: [
-        "Precast casting table manufacturers",
-        "Precast casting tables Hosur",
-        "Customised precast moulds",
-        "Industrial fabrication in Hosur",
-      ],
+        "Explore customised precast casting tables, tilting tables and steel casting table fabrication solutions from MountainTop Fabricators in Hosur.",
     },
   },
   {
@@ -159,25 +159,25 @@ export const CATEGORIES: CategoryItem[] = [
     shortTitle: "Bridge Girder Moulds",
     href: "/categories/bridge-girder-moulds",
     summary:
-      "Heavy steel formwork systems fabricated for infrastructure and bridge girder casting.",
+      "Heavy steel formwork systems fabricated for infrastructure and precast bridge girder casting.",
     heroTitle: "Bridge Girder Moulds",
     heroSubtitle:
-      "Heavy-scale steel shuttering and formwork built for infrastructure girder fabrication.",
+      "Heavy-scale steel girder mould fabrication built for infrastructure and precast beam casting yards.",
     intro:
-      "Bridge girder casting demands rigid steel formwork capable of maintaining profile alignment across long spans. MountainTop Fabricators builds heavy-duty bridge girder moulds with precision-fabricated side panels, bracing, and base assemblies.",
+      "Precast girder casting demands rigid steel formwork capable of maintaining profile alignment across long spans. As bridge girder mould manufacturers in Hosur, MountainTop Fabricators builds custom bridge girder moulds, concrete girder moulds, and precast beam moulds with precision-fabricated side panels, external bracing, and base assemblies for infrastructure projects.",
     capabilities: [
-      "Heavy-duty steel plate and structural section fabrication",
-      "Segmented mould assemblies for transport and site erection",
-      "External bracing and stiffener frameworks for alignment",
-      "Custom profile fabrication aligned with project specifications",
+      "Heavy-duty steel girder mould fabrication using structural sections and plate",
+      "Segmented custom bridge girder moulds for transport and site erection",
+      "External bracing and stiffener frameworks for span alignment",
+      "Precast beam moulds aligned with infrastructure project specifications",
     ],
     applications: [
       "Precast bridge girder casting yards",
-      "Highway and flyover infrastructure projects",
-      "Heavy civil engineering formwork requirements",
+      "Highway, flyover, and metro infrastructure mould fabrication",
+      "Precast beam and heavy civil engineering formwork",
     ],
     heroImage: {
-      src: "/images/gallery/bridge-girder-mould-1.webp",
+      src: "/images/gallery/bridge-girder-mould.webp",
       alt: "Bridge girder mould steel formwork by MountainTop Fabricators",
       width: 1013,
       height: 756,
@@ -185,30 +185,24 @@ export const CATEGORIES: CategoryItem[] = [
     },
     images: [
       {
-        src: "/images/gallery/bridge-girder-mould-1.webp",
-        alt: "Bridge girder mould fabrication",
+        src: "/images/gallery/bridge-girder-mould.webp",
+        alt: "Steel bridge girder mould fabrication",
         width: 1013,
         height: 756,
         label: "Bridge Girder Mould Assembly",
       },
       {
         src: "/images/gallery/bridge-girder-mould-2.webp",
-        alt: "Large-scale bridge girder mould section",
+        alt: "Large-scale precast girder mould section",
         width: 720,
         height: 1600,
         label: "Girder Mould Structure",
       },
     ],
     seo: {
-      title: "Bridge Girder Moulds | Bridge Girder Mould Manufacturers",
+      title: "Bridge Girder Mould Manufacturers – MountainTop Fabricators",
       description:
-        "Heavy-duty bridge girder moulds fabricated in Hosur, Tamil Nadu by MountainTop Fabricators for infrastructure and civil precast yards.",
-      keywords: [
-        "Bridge girder mould manufacturers",
-        "Bridge girder moulds Tamil Nadu",
-        "Steel fabrication in Tamil Nadu",
-        "Industrial fabrication in Hosur",
-      ],
+        "Discover customised bridge girder moulds and precast steel mould fabrication solutions for infrastructure projects from MountainTop Fabricators, Hosur.",
     },
   },
   {
@@ -220,23 +214,23 @@ export const CATEGORIES: CategoryItem[] = [
       "Structural steel industrial sheds and PEB shed fabrication for factories, warehouses, and casting yards.",
     heroTitle: "Industrial & PEB Sheds",
     heroSubtitle:
-      "Structural steel frameworks engineered for wide-span industrial operations and manufacturing facilities.",
+      "Industrial shed and PEB shed fabrication in Hosur engineered for wide-span manufacturing and warehouse facilities.",
     intro:
-      "From factory bays to precast casting yards, MountainTop Fabricators fabricates and erects industrial sheds and pre-engineered building (PEB) steel structures. Every column, rafter, and truss assembly is fabricated with attention to alignment and weld integrity.",
+      "MountainTop Fabricators is among the reliable industrial shed manufacturers and PEB shed manufacturers in Hosur, delivering pre-engineered building fabrication, factory shed fabrication, warehouse shed fabrication, and MS roofing structures. Every column, rafter, and truss assembly is fabricated, supplied, and installed with attention to alignment and weld integrity.",
     capabilities: [
       "Primary structural steel columns, rafters, and truss fabrication",
-      "PEB shed steelwork tailored to operational bay layouts",
-      "Purlin, bracing, and secondary structural framing",
-      "End-to-end fabrication and site erection support",
+      "Pre-engineered building (PEB) shed fabrication tailored to operational bay layouts",
+      "MS roofing structures, purlins, and secondary structural framing",
+      "Supply and site installation support for factory and warehouse sheds",
     ],
     applications: [
-      "Manufacturing plants and fabrication workshops",
-      "Precast concrete casting yards",
-      "Warehouses and industrial storage facilities",
-      "Commercial and logistics bays",
+      "Factory shed fabrication and manufacturing workshops",
+      "Precast concrete casting yards and PEB sheds",
+      "Warehouse shed fabrication and logistics bays",
+      "Customised MS roofing structures",
     ],
     heroImage: {
-      src: "/images/gallery/industrial-shed-primary.webp",
+      src: "/images/gallery/industrial-peb-shed.webp",
       alt: "Industrial shed and PEB steel structure fabricated by MountainTop Fabricators",
       width: 1079,
       height: 1440,
@@ -244,11 +238,18 @@ export const CATEGORIES: CategoryItem[] = [
     },
     images: [
       {
-        src: "/images/gallery/industrial-shed-primary.webp",
-        alt: "Industrial shed structural steelwork",
+        src: "/images/gallery/industrial-peb-shed.webp",
+        alt: "Industrial shed structural steelwork in Hosur",
         width: 1079,
         height: 1440,
         label: "Industrial Shed Steelwork",
+      },
+      {
+        src: "/images/gallery/gal-peb-shed.webp",
+        alt: "PEB shed fabrication and installation",
+        width: 1600,
+        height: 720,
+        label: "PEB Shed",
       },
       {
         src: "/images/gallery/hero-precast-peb.webp",
@@ -259,15 +260,9 @@ export const CATEGORIES: CategoryItem[] = [
       },
     ],
     seo: {
-      title: "Industrial Sheds | Industrial Shed & PEB Fabrication in Hosur",
+      title: "Industrial & PEB Shed Fabrication in Hosur – MountainTop Fabricators",
       description:
-        "Industrial shed fabrication and PEB shed solutions in Hosur, Tamil Nadu by MountainTop Fabricators.",
-      keywords: [
-        "Industrial shed fabrication in Hosur",
-        "PEB shed fabrication",
-        "Steel fabrication in Tamil Nadu",
-        "Fabricators in Hosur",
-      ],
+        "Explore industrial shed fabrication, PEB sheds, steel structures and customised industrial roofing solutions from MountainTop Fabricators in Hosur.",
     },
   },
   {
@@ -276,23 +271,23 @@ export const CATEGORIES: CategoryItem[] = [
     shortTitle: "MS Fabrication",
     href: "/categories/ms-fabrication-works",
     summary:
-      "Customised mild steel fabrication for structural assemblies, lifting beams, and industrial enclosures.",
+      "Customised mild steel fabrication for structural assemblies, lifting beams, MS water tanks, and portable security cabins.",
     heroTitle: "MS Fabrication Works",
     heroSubtitle:
-      "Customised mild steel engineering across structural components, site utilities, and industrial assemblies.",
+      "Customised mild steel and structural steel fabrication in Hosur across handling beams, MS water tanks, and prefabricated security cabins.",
     intro:
-      "MountainTop Fabricators executes customised mild steel (MS) fabrication works for industrial clients in Hosur and across Tamil Nadu. From specialised lifting spider beams to portable site security cabins, we fabricate practical, durable steel solutions built to specification.",
+      "MountainTop Fabricators executes customised MS fabrication works in Hosur for industrial clients across Tamil Nadu and South India. From structural steel fabrication and spider beam fabrication to prefabricated security cabins and MS water tank fabrication, we deliver custom metal fabrication built to project drawings.",
     capabilities: [
-      "Custom mild steel structural and plate fabrication",
-      "Precision cutting, forming, welding, and surface finishing",
-      "Fabrication of specialised handling beams and steel frames",
-      "Customised industrial enclosures and portable site units",
+      "Custom mild steel fabrication and structural steel fabrication",
+      "Spider beam fabrication and specialised industrial handling frames",
+      "Prefabricated security cabins and portable site office units",
+      "Customised MS water tank fabrication and industrial support structures",
     ],
     applications: [
-      "Spider beams and industrial handling frames",
-      "Portable security cabins and site offices",
-      "Industrial platforms, frames, and support structures",
-      "Bespoke mild steel assemblies per client drawings",
+      "Spider beams and precast lifting frames",
+      "Portable and prefabricated security cabins",
+      "MS water tanks for industrial and commercial sites",
+      "Custom industrial fabrication and metal assemblies",
     ],
     heroImage: {
       src: "/images/gallery/ms-spider-beam.webp",
@@ -310,23 +305,24 @@ export const CATEGORIES: CategoryItem[] = [
         label: "Spider Beam",
       },
       {
-        src: "/images/gallery/ms-portable-security-cabin.webp",
+        src: "/images/gallery/portable-security-cabin.webp",
         alt: "Portable security cabin fabricated in mild steel",
         width: 720,
         height: 1600,
         label: "Portable Security Cabin",
       },
+      {
+        src: "/images/gallery/ms-water-tank.webp",
+        alt: "MS water tank fabrication in Hosur",
+        width: 1200,
+        height: 1600,
+        label: "MS Water Tank",
+      },
     ],
     seo: {
-      title: "MS Fabrication Works | MS Fabrication Works in Hosur",
+      title: "MS & Structural Steel Fabrication in Hosur – MountainTop Fabricators",
       description:
-        "Customised mild steel (MS) fabrication works in Hosur by MountainTop Fabricators, including spider beams, portable security cabins, and industrial steel assemblies.",
-      keywords: [
-        "MS fabrication works in Hosur",
-        "Steel fabrication in Tamil Nadu",
-        "Fabricators in Hosur",
-        "Industrial fabrication in Hosur",
-      ],
+        "MountainTop Fabricators offers customised MS fabrication, steel structures, portable security cabins, MS water tanks and industrial fabrication solutions in Hosur.",
     },
   },
 ];

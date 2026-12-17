@@ -10,7 +10,6 @@ import {
   type GalleryPhoto,
 } from "@/config/gallery";
 
-const INITIAL_COUNT = 13;
 const BATCH_SIZE = 12;
 
 function GalleryTile({
@@ -78,18 +77,31 @@ function GalleryTile({
   );
 }
 
-export function GalleryClient({ photos }: { photos: GalleryPhoto[] }) {
-  const [visibleCount, setVisibleCount] = useState(
-    Math.min(INITIAL_COUNT, photos.length)
+export function GalleryClient({
+  photos,
+  initialStart = 0,
+  initialEnd = 13,
+  enableInfiniteScroll = true,
+}: {
+  photos: GalleryPhoto[];
+  initialStart?: number;
+  initialEnd?: number;
+  enableInfiniteScroll?: boolean;
+}) {
+  const [visibleEnd, setVisibleEnd] = useState(
+    Math.min(initialEnd, photos.length)
   );
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
   const savedScrollY = useRef<number>(0);
 
-  const hasMore = visibleCount < photos.length;
+  useEffect(() => {
+    setVisibleEnd(Math.min(initialEnd, photos.length));
+  }, [initialEnd, photos.length]);
 
-  // Progressive scroll loading via IntersectionObserver
+  const hasMore = enableInfiniteScroll && visibleEnd < photos.length;
+
   useEffect(() => {
     if (!hasMore) return;
     const sentinel = sentinelRef.current;
@@ -98,10 +110,9 @@ export function GalleryClient({ photos }: { photos: GalleryPhoto[] }) {
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          setVisibleCount((prev) => {
-            // Keep all 7 Arto grouped photos together when loading batch 2
+          setVisibleEnd((prev) => {
             const next = prev + BATCH_SIZE;
-            if (prev === INITIAL_COUNT && next < 20) {
+            if (prev === 13 && next < 20) {
               return Math.min(24, photos.length);
             }
             return Math.min(next, photos.length);
@@ -170,17 +181,14 @@ export function GalleryClient({ photos }: { photos: GalleryPhoto[] }) {
     touchStartX.current = null;
   };
 
-  // Partition visible photos into:
-  // 1. Captioned items (first 13)
-  // 2. Grouped project (7 Arto Mahendra Helics photos under 1 heading)
-  // 3. Unlabelled photos (28 new + 14 existing)
   const { captionedItems, groupedItems, unlabelledItems } = useMemo(() => {
-    const visible = photos.slice(0, visibleCount);
     const captioned: { photo: GalleryPhoto; index: number }[] = [];
     const grouped: { photo: GalleryPhoto; index: number }[] = [];
     const unlabelled: { photo: GalleryPhoto; index: number }[] = [];
 
-    visible.forEach((photo, index) => {
+    for (let index = initialStart; index < visibleEnd; index++) {
+      const photo = photos[index];
+      if (!photo) continue;
       if (photo.heading) {
         captioned.push({ photo, index });
       } else if (photo.groupId === ARTO_PROJECT_GROUP_ID) {
@@ -188,14 +196,14 @@ export function GalleryClient({ photos }: { photos: GalleryPhoto[] }) {
       } else {
         unlabelled.push({ photo, index });
       }
-    });
+    }
 
     return {
       captionedItems: captioned,
       groupedItems: grouped,
       unlabelledItems: unlabelled,
     };
-  }, [photos, visibleCount]);
+  }, [photos, initialStart, visibleEnd]);
 
   const activePhoto = activeIndex !== null ? photos[activeIndex] : null;
   const activeCaption = activePhoto?.heading || activePhoto?.groupHeading;
@@ -203,7 +211,6 @@ export function GalleryClient({ photos }: { photos: GalleryPhoto[] }) {
   return (
     <>
       <div className="space-y-16">
-        {/* 1. Captioned Project Highlights (includes Imagination & Reality side by side) */}
         {captionedItems.length > 0 && (
           <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
             {captionedItems.map(({ photo, index }) => (
@@ -218,9 +225,12 @@ export function GalleryClient({ photos }: { photos: GalleryPhoto[] }) {
           </div>
         )}
 
-        {/* 2. Grouped Project Section (One Common Heading Above 7 Photographs) */}
         {groupedItems.length > 0 && (
-          <div className="space-y-6 border-t border-line pt-12">
+          <div
+            className={`space-y-6 ${
+              captionedItems.length > 0 ? "border-t border-line pt-12" : ""
+            }`}
+          >
             <h2 className="font-display text-2xl font-bold tracking-tight text-brand-deep sm:text-3xl">
               {ARTO_PROJECT_HEADING}
             </h2>
@@ -237,9 +247,14 @@ export function GalleryClient({ photos }: { photos: GalleryPhoto[] }) {
           </div>
         )}
 
-        {/* 3. Unlabelled Project Photographs (No Headings, Captions, or Empty Caption Areas) */}
         {unlabelledItems.length > 0 && (
-          <div className="border-t border-line pt-12">
+          <div
+            className={
+              captionedItems.length > 0 || groupedItems.length > 0
+                ? "border-t border-line pt-12"
+                : ""
+            }
+          >
             <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
               {unlabelledItems.map(({ photo, index }) => (
                 <GalleryTile
@@ -253,7 +268,6 @@ export function GalleryClient({ photos }: { photos: GalleryPhoto[] }) {
           </div>
         )}
 
-        {/* IntersectionObserver Sentinel for Progressive Scroll Loading */}
         {hasMore && (
           <div
             ref={sentinelRef}
@@ -288,7 +302,6 @@ export function GalleryClient({ photos }: { photos: GalleryPhoto[] }) {
             aria-label="Full-screen image viewer"
             className="fixed inset-0 z-50 flex flex-col justify-between bg-surface/96 backdrop-blur-xl p-4 sm:p-6"
           >
-            {/* Top Bar */}
             <div className="flex items-center justify-between gap-4">
               <div className="min-w-0 flex-1">
                 {activeCaption && (
@@ -307,7 +320,6 @@ export function GalleryClient({ photos }: { photos: GalleryPhoto[] }) {
               </button>
             </div>
 
-            {/* Image Stage */}
             <div className="relative mx-auto my-4 flex h-full max-h-[78vh] w-full max-w-6xl items-center justify-center">
               <button
                 type="button"
@@ -339,7 +351,6 @@ export function GalleryClient({ photos }: { photos: GalleryPhoto[] }) {
               </button>
             </div>
 
-            {/* Bottom Hint */}
             <div className="text-center font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
               Use arrow keys or swipe to navigate · Esc to close
             </div>

@@ -1,12 +1,22 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://mountaintop-fabricators.vercel.app";
+  "https://mountaintopfabricators.in";
 
 export const COMPANY_INFO = {
   name: "MountainTop Fabricators",
   shortName: "MountainTop",
   tagline: "Industrial Fabrication & Precast Mould Manufacturing",
   location: "Hosur, Tamil Nadu, India",
+  serviceAreas: [
+    "Hosur",
+    "New SIDCO Industrial Estate",
+    "Krishnagiri",
+    "Tamil Nadu",
+    "Bengaluru",
+    "Karnataka",
+    "South India",
+    "India",
+  ],
   address: {
     line1: "Plot No. 2, New SIDCO Industrial Estate,",
     line2: "Hosur – 635109, Tamil Nadu, India.",

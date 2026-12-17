@@ -1,34 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, CheckSquare } from "lucide-react";
-import { createPageMetadata } from "@/config/seo";
+import { createPageMetadata, getBreadcrumbJsonLd } from "@/config/seo";
 import { COMPANY_INFO } from "@/config/site";
 import { PageHero } from "@/components/PageHero";
 import { ContactCTA } from "@/components/ContactCTA";
 import { RevealBlock } from "@/components/ScrollAnimations";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata = createPageMetadata({
-  title: "About Us | Industrial Fabrication in Hosur",
+  title: "About MountainTop Fabricators – Industrial Fabrication in Hosur",
   description:
-    "Learn about MountainTop Fabricators in Hosur, Tamil Nadu—specialising in customised precast moulds, precast casting tables, bridge girder moulds, industrial sheds, and MS fabrication works.",
+    "Learn about MountainTop Fabricators, a Hosur-based industrial fabrication company offering customised precast moulds, steel structures and MS fabrication solutions.",
   path: "/about",
-  keywords: [
-    "MountainTop Fabricators Hosur",
-    "Fabricators in Hosur",
-    "Industrial fabrication in Hosur",
-    "Steel fabrication in Tamil Nadu",
-  ],
-  ogImage: "/images/gallery/industrial-shed-primary.webp",
+  ogImage: "/images/heroes/hero-about.webp",
 });
 
 const PILLARS = [
   {
     title: "Fabrication Capabilities",
-    text: "Our Hosur workshop executes heavy and light structural steelwork—from precast concrete moulds and casting tables to wide-span PEB sheds and custom mild steel assemblies.",
+    text: "Our Hosur workshop executes industrial steel fabrication in Tamil Nadu—from precast mould fabrication and casting tables to wide-span PEB sheds and custom mild steel assemblies.",
   },
   {
     title: "Custom Manufacturing Solutions",
-    text: "Every project brings distinct dimensions, site constraints, and casting workflows. We fabricate moulds, frames, and steel structures directly to your technical drawings and operational requirements.",
+    text: "As a custom fabrication company, we build moulds, frames, and steel structures directly to your technical drawings, site constraints, and concrete casting workflows.",
   },
   {
     title: "Engineering-Focused Approach",
@@ -41,12 +36,19 @@ const PILLARS = [
 ];
 
 export default function AboutPage() {
+  const breadcrumb = getBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "About Us", path: "/about" },
+  ]);
+
   return (
     <>
+      <JsonLd data={breadcrumb} />
+
       <PageHero
         eyebrow="About MountainTop Fabricators"
         title="Precision in Every Fabrication."
-        subtitle={`Industrial fabrication and customised precast mould manufacturing based in ${COMPANY_INFO.location}.`}
+        subtitle={`An industrial fabrication company in Hosur offering customised precast moulds, steel structures, and MS fabrication solutions.`}
         imageSrc="/images/heroes/hero-about.webp"
         imageAlt="Modern industrial steel fabrication workshop"
         animationStyle="zoom"
@@ -61,27 +63,47 @@ export default function AboutPage() {
                 Company Overview
               </span>
               <h2 className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-5xl leading-[1.02]">
-                Custom Steel & Precast Formwork Engineering.
+                Steel Fabricators in Hosur for Precast & Industrial Projects.
               </h2>
               <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
-                MountainTop Fabricators operates from Plot No. 2, New SIDCO
-                Industrial Estate in Hosur, Tamil Nadu. We serve precast
-                concrete manufacturers, infrastructure contractors, and
-                industrial facilities with purpose-built steel moulds, casting
-                tables, industrial sheds, and mild steel fabrication works.
+                MountainTop Fabricators operates from{" "}
+                {COMPANY_INFO.address.full} As established steel fabricators in
+                Hosur, we serve precast concrete manufacturers, infrastructure
+                contractors, and industrial facilities across Tamil Nadu,
+                Bengaluru, and South India.
               </p>
               <p className="text-base leading-relaxed text-ink-muted">
                 Rather than offering one-size-fits-all templates, we work from
-                client requirements and project drawings to fabricate durable,
-                practical steel solutions built for real industrial environments.
+                client requirements and project drawings to fabricate{" "}
+                <Link
+                  href="/categories/precast-moulds"
+                  className="font-medium text-brand hover:underline"
+                >
+                  customised precast moulds
+                </Link>
+                ,{" "}
+                <Link
+                  href="/categories/industrial-sheds"
+                  className="font-medium text-brand hover:underline"
+                >
+                  industrial sheds
+                </Link>
+                , and mild steel assemblies built for real industrial
+                environments.
               </p>
-              <div className="pt-2">
+              <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   href="/categories"
                   className="inline-flex items-center gap-2.5 bg-brand px-7 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-brand-deep"
                 >
                   <span>Explore Fabrication Divisions</span>
                   <ArrowUpRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2.5 border border-brand/35 bg-white px-6 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-brand-deep transition-colors hover:border-brand hover:bg-brand-light"
+                >
+                  <span>Contact Our Workshop</span>
                 </Link>
               </div>
             </RevealBlock>
@@ -145,7 +167,7 @@ export default function AboutPage() {
             <RevealBlock className="order-2 lg:order-1 lg:col-span-6">
               <div className="relative aspect-[4/3] overflow-hidden border border-line bg-white shadow-sm">
                 <Image
-                  src="/images/gallery/bridge-girder-mould-1.webp"
+                  src="/images/gallery/bridge-girder-mould.webp"
                   alt="Bridge girder mould steel fabrication by MountainTop Fabricators"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -175,7 +197,7 @@ export default function AboutPage() {
                   href="/gallery"
                   className="inline-flex items-center gap-2 border border-brand px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-brand-deep transition-colors hover:bg-brand hover:text-white"
                 >
-                  <span>View Project Gallery</span>
+                  <span>View Fabrication Projects Gallery</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
