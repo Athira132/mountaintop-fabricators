@@ -61,16 +61,6 @@ export function HomeHero() {
         />
       </div>
 
-      {/* Subtle Readability Gradient Overlay */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 z-0 bg-gradient-to-r from-white/95 via-white/80 to-white/15"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 z-0 bg-gradient-to-b from-white/60 via-transparent to-white/30 md:hidden"
-      />
-
       {/* Hero Content */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div ref={textGroupRef} className="max-w-2xl space-y-5 lg:space-y-6">
@@ -78,16 +68,16 @@ export function HomeHero() {
             <span>Hosur · Tamil Nadu</span>
           </div>
 
-          <h1 className="font-display text-4xl font-bold tracking-tight text-brand-deep sm:text-5xl lg:text-[4.25rem] leading-[1.03] [text-shadow:0_1px_8px_rgba(255,255,255,0.75),0_1px_2px_rgba(23,43,77,0.1)]">
+          <h1 className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[4.25rem] leading-[1.03] [text-shadow:0_2px_14px_rgba(11,18,32,0.45)]">
             MountainTop{" "}
-            <span className="text-brand">Fabricators</span>
+            <span className="text-brand-light">Fabricators</span>
           </h1>
 
-          <p className="font-display text-xl font-semibold tracking-tight text-brand-deep/90 sm:text-2xl lg:text-[1.75rem] leading-snug [text-shadow:0_1px_6px_rgba(255,255,255,0.7),0_1px_2px_rgba(23,43,77,0.08)]">
+          <p className="font-display text-xl font-semibold tracking-tight text-white/95 sm:text-2xl lg:text-[1.75rem] leading-snug [text-shadow:0_2px_10px_rgba(11,18,32,0.4)]">
             Engineering Strength. Fabricating Possibilities.
           </p>
 
-          <p className="max-w-lg text-sm leading-relaxed text-ink sm:text-base">
+          <p className="max-w-lg text-sm leading-relaxed text-white/90 sm:text-base [text-shadow:0_1px_8px_rgba(11,18,32,0.45)]">
             Customised industrial fabrication and precast mould solutions.
           </p>
 
@@ -101,7 +91,7 @@ export function HomeHero() {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2.5 border border-brand/35 bg-white/95 px-7 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-brand-deep transition-colors hover:border-brand hover:bg-brand-light"
+              className="inline-flex items-center justify-center gap-2.5 bg-white px-7 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-brand-deep shadow-sm transition-colors hover:bg-brand-light"
             >
               <span>Get in Touch</span>
             </Link>
