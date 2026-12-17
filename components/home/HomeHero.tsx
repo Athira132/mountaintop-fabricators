@@ -78,12 +78,12 @@ export function HomeHero() {
             <span>Hosur · Tamil Nadu</span>
           </div>
 
-          <h1 className="font-display text-4xl font-bold tracking-tight text-brand-deep sm:text-5xl lg:text-[4.25rem] leading-[1.03]">
+          <h1 className="font-display text-4xl font-bold tracking-tight text-brand-deep sm:text-5xl lg:text-[4.25rem] leading-[1.03] [text-shadow:0_1px_8px_rgba(255,255,255,0.75),0_1px_2px_rgba(23,43,77,0.1)]">
             MountainTop{" "}
             <span className="text-brand">Fabricators</span>
           </h1>
 
-          <p className="font-display text-xl font-semibold tracking-tight text-brand-deep/90 sm:text-2xl lg:text-[1.75rem] leading-snug">
+          <p className="font-display text-xl font-semibold tracking-tight text-brand-deep/90 sm:text-2xl lg:text-[1.75rem] leading-snug [text-shadow:0_1px_6px_rgba(255,255,255,0.7),0_1px_2px_rgba(23,43,77,0.08)]">
             Engineering Strength. Fabricating Possibilities.
           </p>
 
